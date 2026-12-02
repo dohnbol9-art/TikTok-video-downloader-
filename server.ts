@@ -50,13 +50,17 @@ app.get('/feed.xml', (req, res) => {
   });
 });
 
-// Explicit HTTP 200 handlers for all dedicated English and International SEO landing pages
+// Explicit handlers with canonical 308 redirect normalization for all SEO landing pages
 for (const page of LANDING_PAGES) {
   const routes = page.slug.endsWith('/')
     ? [page.slug, page.slug.slice(0, -1)]
     : [page.slug, `${page.slug}/`];
 
   app.get(routes, (req, res) => {
+    // Enforce canonical trailing-slash policy with permanent 308 redirect
+    if (req.path !== page.slug) {
+      return res.redirect(308, page.slug);
+    }
     const filePath = path.join(distPath, page.outputPath);
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.sendFile(filePath, (err) => {

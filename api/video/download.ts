@@ -16,6 +16,26 @@ export default async function handler(req: any, res: any) {
     return res.status(400).json({ error: 'Invalid or missing media URL' });
   }
 
+  // Prevent SSRF: only allow public external domains
+  try {
+    const parsed = new URL(mediaUrl);
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '0.0.0.0' ||
+      host.startsWith('10.') ||
+      host.startsWith('192.168.') ||
+      host.startsWith('172.') ||
+      host.endsWith('.internal') ||
+      host.endsWith('.local')
+    ) {
+      return res.status(403).json({ error: 'Access forbidden' });
+    }
+  } catch {
+    return res.status(400).json({ error: 'Malformed media URL' });
+  }
+
   try {
     const upstreamRes = await fetch(mediaUrl, {
       headers: {
@@ -29,10 +49,13 @@ export default async function handler(req: any, res: any) {
       return res.redirect(302, mediaUrl);
     }
 
-    const contentType = upstreamRes.headers.get('content-type') || (format === 'mp3' ? 'audio/mpeg' : 'video/mp4');
+    const isAudio = format === 'mp3';
+    const isImage = format === 'jpg' || format === 'jpeg' || format === 'webp';
+    const fallbackMime = isAudio ? 'audio/mpeg' : isImage ? 'image/jpeg' : 'video/mp4';
+    const contentType = upstreamRes.headers.get('content-type') || fallbackMime;
     const contentLength = upstreamRes.headers.get('content-length');
 
-    // Never return HTML error as a video
+    // Never return HTML error as a media stream
     if (contentType.includes('text/html')) {
       return res.redirect(302, mediaUrl);
     }

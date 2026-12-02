@@ -1,6 +1,6 @@
 export interface VideoFormatOption {
   id: string;
-  type: 'video' | 'audio';
+  type: 'video' | 'audio' | 'image';
   format: string; // e.g. 'MP4', 'MP3'
   quality: string; // e.g. 'HD (No Watermark)', 'Original', '1080p', 'Audio Only'
   fileSize?: string; // e.g. '14.2 MB'

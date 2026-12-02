@@ -15,6 +15,7 @@ import {
   Sparkles,
   ExternalLink,
   Zap,
+  Image as ImageIcon,
 } from 'lucide-react';
 import { getApiEndpoint } from '../config';
 
@@ -202,7 +203,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
       setDownloadStatusText('Finalizing video file...');
 
       // Enforce true binary media MIME type
-      const mime = extension === 'mp3' ? 'audio/mpeg' : 'video/mp4';
+      const mime = extension === 'mp3' ? 'audio/mpeg' : (extension === 'jpg' || extension === 'jpeg') ? 'image/jpeg' : 'video/mp4';
       const cleanBlob = new Blob(chunks as BlobPart[], { type: mime });
 
       // Create local object URL for instant file download
@@ -493,7 +494,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                                 : 'bg-slate-200 text-slate-700 dark:bg-slate-800 dark:text-slate-300'
                             }`}
                           >
-                            {format.type === 'audio' ? <Music className="h-4 w-4" /> : <Video className="h-4 w-4" />}
+                            {format.type === 'audio' ? <Music className="h-4 w-4" /> : format.type === 'image' ? <ImageIcon className="h-4 w-4" /> : <Video className="h-4 w-4" />}
                           </div>
                           <div>
                             <div className="text-xs font-bold text-slate-900 dark:text-white">{format.quality}</div>

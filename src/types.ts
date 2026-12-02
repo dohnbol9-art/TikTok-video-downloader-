@@ -18,7 +18,7 @@ export type DownloadProgressState =
 
 export interface VideoFormatOption {
   id: string;
-  type: 'video' | 'audio';
+  type: 'video' | 'audio' | 'image';
   format: string;
   quality: string;
   fileSize?: string;

@@ -57,10 +57,12 @@ export class VideoController {
       return;
     }
 
-    const contentType = format.toLowerCase() === 'mp3' ? 'audio/mpeg' : 'video/mp4';
-    const extension = format.toLowerCase() === 'mp3' ? 'mp3' : 'mp4';
+    const isAudio = format.toLowerCase() === 'mp3';
+    const isImage = format.toLowerCase() === 'jpg' || format.toLowerCase() === 'jpeg';
+    const contentType = isAudio ? 'audio/mpeg' : isImage ? 'image/jpeg' : 'video/mp4';
+    const extension = isAudio ? 'mp3' : isImage ? 'jpg' : 'mp4';
     const rawName = customFilename || `quicktok_${videoId}`;
-    const cleanBase = rawName.replace(/\.(mp4|mp3|m4a|webm|html)$/i, '').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const cleanBase = rawName.replace(/\.(mp4|mp3|m4a|webm|html|jpg|jpeg)$/i, '').replace(/[^a-zA-Z0-9._-]/g, '_');
     const filename = `${cleanBase}.${extension}`;
 
     await downloadService.streamDownload({

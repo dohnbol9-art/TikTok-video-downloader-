@@ -26,6 +26,34 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/es", "destination": "/es/", "permanent": true },
+    { "source": "/pt", "destination": "/pt/", "permanent": true },
+    { "source": "/fr", "destination": "/fr/", "permanent": true },
+    { "source": "/de", "destination": "/de/", "permanent": true },
+    { "source": "/ar", "destination": "/ar/", "permanent": true },
+    { "source": "/id", "destination": "/id/", "permanent": true },
+    { "source": "/ja", "destination": "/ja/", "permanent": true },
+    { "source": "/tr", "destination": "/tr/", "permanent": true },
+    { "source": "/vi", "destination": "/vi/", "permanent": true },
+    { "source": "/hi", "destination": "/hi/", "permanent": true },
+    { "source": "/ko", "destination": "/ko/", "permanent": true },
+    { "source": "/ru", "destination": "/ru/", "permanent": true },
+    { "source": "/tiktok-downloader-without-watermark/", "destination": "/tiktok-downloader-without-watermark", "permanent": true },
+    { "source": "/tiktok-video-downloader-hd/", "destination": "/tiktok-video-downloader-hd", "permanent": true },
+    { "source": "/tiktok-video-downloader-no-watermark-hd/", "destination": "/tiktok-video-downloader-no-watermark-hd", "permanent": true },
+    { "source": "/tiktok-video-downloader-4k/", "destination": "/tiktok-video-downloader-4k", "permanent": true },
+    { "source": "/tiktok-video-downloader-online/", "destination": "/tiktok-video-downloader-online", "permanent": true },
+    { "source": "/tiktok-downloader-apk-alternative/", "destination": "/tiktok-downloader-apk-alternative", "permanent": true },
+    { "source": "/tiktok-video-downloader-with-username/", "destination": "/tiktok-video-downloader-with-username", "permanent": true },
+    { "source": "/batch-tiktok-downloader/", "destination": "/batch-tiktok-downloader", "permanent": true },
+    { "source": "/tiktok-to-mp3/", "destination": "/tiktok-to-mp3", "permanent": true },
+    { "source": "/tiktok-mp4-downloader/", "destination": "/tiktok-mp4-downloader", "permanent": true },
+    { "source": "/download-tiktok-videos-iphone/", "destination": "/download-tiktok-videos-iphone", "permanent": true },
+    { "source": "/download-tiktok-videos-android/", "destination": "/download-tiktok-videos-android", "permanent": true },
+    { "source": "/save-tiktok-videos-pc/", "destination": "/save-tiktok-videos-pc", "permanent": true },
+    { "source": "/how-to-download-tiktok-videos/", "destination": "/how-to-download-tiktok-videos", "permanent": true }
+  ],
   "rewrites": [
     {
       "source": "/((?!api/|assets/|es/?$|pt/?$|fr/?$|de/?$|ar/?$|id/?$|ja/?$|tr/?$|vi/?$|hi/?$|ko/?$|ru/?$|tiktok-downloader-without-watermark$|tiktok-video-downloader-hd$|tiktok-video-downloader-no-watermark-hd$|tiktok-video-downloader-4k$|tiktok-video-downloader-online$|tiktok-downloader-apk-alternative$|tiktok-video-downloader-with-username$|batch-tiktok-downloader$|tiktok-to-mp3$|download-tiktok-videos-iphone$|download-tiktok-videos-android$|save-tiktok-videos-pc$|how-to-download-tiktok-videos$|tiktok-mp4-downloader$|sitemap\\.xml|feed\\.xml|robots\\.txt|a7f4c92e81b04d6f93e2a5c871d4b90e\\.txt|favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png|icon-.*\\.png|site\\.webmanifest|googled91a354348873e1b\\.html|quicktok-tiktok-downloader-preview\\.jpg).*)",

@@ -3,8 +3,8 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig, Plugin } from 'vite';
-import { LANDING_PAGES, findLandingPageByPath } from './src/seo/landingPages';
-import { renderLandingPageHtml } from './src/seo/htmlGenerator';
+import { LANDING_PAGES, findLandingPageByPath } from './src/seo/landingPages.ts';
+import { renderLandingPageHtml } from './src/seo/htmlGenerator.ts';
 
 function expressApiPlugin(): Plugin {
   return {
@@ -74,8 +74,18 @@ function seoStaticPagesPlugin(): Plugin {
         fs.mkdirSync(path.dirname(outFile), { recursive: true });
         const pageHtml = renderLandingPageHtml(builtBaseHtml, page);
         fs.writeFileSync(outFile, pageHtml, 'utf-8');
+
+        // Write dual static format (both flat .html and folder/index.html) for universal hosting
+        if (page.outputPath.endsWith('.html') && !page.outputPath.endsWith('/index.html')) {
+          const dirOut = path.join(distDir, page.outputPath.replace(/\.html$/, ''), 'index.html');
+          fs.mkdirSync(path.dirname(dirOut), { recursive: true });
+          fs.writeFileSync(dirOut, pageHtml, 'utf-8');
+        } else if (page.outputPath.endsWith('/index.html')) {
+          const flatOut = path.join(distDir, `${page.outputPath.replace(/\/index\.html$/, '')}.html`);
+          fs.writeFileSync(flatOut, pageHtml, 'utf-8');
+        }
       }
-      console.log(`Generated ${LANDING_PAGES.length} static SEO landing pages in dist/`);
+      console.log(`Generated ${LANDING_PAGES.length} static SEO landing pages in dist/ (with dual static paths)`);
     },
   };
 }

@@ -62,10 +62,28 @@ export class ConfiguredApiProvider implements TikTokProvider {
         const durationSeconds = typeof item.duration === 'number' ? item.duration : undefined;
 
         const formats: VideoFormatOption[] = [];
+        const hasImages = Array.isArray(item.images) && item.images.length > 0;
+        const playIsAudio = typeof item.play === 'string' && item.play.includes('mime_type=audio_mpeg');
+        const isPhotomode = hasImages || playIsAudio;
 
-        // HD Video Option (No Watermark)
+        // 1. Photos & Slideshow Carousel Support
+        if (hasImages) {
+          item.images.forEach((imgUrl: string, idx: number) => {
+            const directImg = imgUrl.startsWith('http') ? imgUrl : `https://www.tikwm.com${imgUrl}`;
+            formats.push({
+              id: `photo_${idx + 1}`,
+              type: 'image',
+              format: 'JPG',
+              quality: `Photo Slide ${idx + 1} (HD)`,
+              downloadUrl: directImg,
+              isDirectDownloadAvailable: true,
+            });
+          });
+        }
+
+        // 2. HD Video Option (Only when genuine video stream)
         const hdUrl = item.hdplay || item.play;
-        if (hdUrl) {
+        if (!isPhotomode && hdUrl) {
           const directHdUrl = hdUrl.startsWith('http') ? hdUrl : `https://www.tikwm.com${hdUrl}`;
           const sizeBytes = item.hd_size || item.size;
           formats.push({
@@ -80,8 +98,8 @@ export class ConfiguredApiProvider implements TikTokProvider {
           });
         }
 
-        // Standard Clean MP4 (Fallback / Fast)
-        if (item.play && item.hdplay && item.play !== item.hdplay) {
+        // 3. Standard Clean MP4 (Fallback / Fast)
+        if (!isPhotomode && item.play && item.hdplay && item.play !== item.hdplay) {
           const directPlayUrl = item.play.startsWith('http') ? item.play : `https://www.tikwm.com${item.play}`;
           formats.push({
             id: 'mp4_sd',
@@ -95,14 +113,15 @@ export class ConfiguredApiProvider implements TikTokProvider {
           });
         }
 
-        // Original Audio MP3 Option
-        if (item.music) {
-          const directMusicUrl = item.music.startsWith('http') ? item.music : `https://www.tikwm.com${item.music}`;
+        // 4. Original Audio MP3 Option
+        const audioStream = item.music || (isPhotomode ? item.play : undefined);
+        if (audioStream) {
+          const directMusicUrl = audioStream.startsWith('http') ? audioStream : `https://www.tikwm.com${audioStream}`;
           formats.push({
             id: 'mp3_audio',
             type: 'audio',
             format: 'MP3',
-            quality: 'Original Audio (MP3)',
+            quality: isPhotomode ? 'Background Audio Track (MP3)' : 'Original Audio (MP3)',
             downloadUrl: directMusicUrl,
             isDirectDownloadAvailable: true,
           });

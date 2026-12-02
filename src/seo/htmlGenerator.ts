@@ -5,7 +5,7 @@ import {
   INTL_LINKS,
   LANDING_UI_LABELS,
   SITE_ORIGIN,
-} from './landingPages';
+} from './landingPages.ts';
 
 function escapeHtml(str: string): string {
   return str
@@ -24,7 +24,7 @@ function buildHreflangLinks(page: LandingPageData): string {
     tags.push(`    <link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/" />`);
     return tags.join('\n');
   }
-  return `    <link rel="alternate" hreflang="en" href="${page.canonicalUrl}" />`;
+  return `    <link rel="alternate" hreflang="en" href="${page.canonicalUrl}" />\n    <link rel="alternate" hreflang="x-default" href="${page.canonicalUrl}" />`;
 }
 
 function buildOgLocaleAlternates(page: LandingPageData): string {
