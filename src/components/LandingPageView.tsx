@@ -62,15 +62,13 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
       <header className="sticky top-0 z-50 w-full glass">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
           <a href="/" className="group flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-tr from-rose-600 via-rose-500 to-amber-500 shadow-sm shadow-rose-500/20 transition-transform group-hover:scale-105">
-              <svg
-                className="h-4 w-4 fill-white"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M13 2L3 14h7v8l11-12h-8l0-8z" />
-              </svg>
-            </div>
+            <img
+              src="/icon-192x192.png"
+              alt="QuickTok logo"
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg object-cover shadow-sm transition-transform group-hover:scale-105"
+            />
             <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
               Quick<span className="text-rose-500">Tok</span>
             </span>

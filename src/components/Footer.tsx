@@ -22,15 +22,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           {/* Brand mark */}
           <div className="flex flex-col items-center sm:items-start">
             <div className="flex items-center gap-2">
-              <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-tr from-rose-600 to-amber-500 text-white">
-                <svg
-                  className="h-4 w-4 fill-white"
-                  viewBox="0 0 24 24"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <path d="M13 2L3 14h7v8l11-12h-8l0-8z" />
-                </svg>
-              </div>
+              <img
+                src="/icon-192x192.png"
+                alt="QuickTok logo"
+                width={28}
+                height={28}
+                loading="lazy"
+                className="h-7 w-7 rounded-lg object-cover shadow-sm"
+              />
               <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
                 Quick<span className="text-rose-500">Tok</span>
               </span>
