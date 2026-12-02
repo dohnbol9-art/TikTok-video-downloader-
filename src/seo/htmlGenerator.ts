@@ -79,12 +79,13 @@ function buildJsonLd(page: LandingPageData): string {
       headline: page.h1,
       description: page.description,
       inLanguage: page.lang,
+      datePublished: '2026-11-24',
+      dateModified: '2026-12-02',
+      primaryImageOfPage: `${SITE_ORIGIN}/quicktok-tiktok-downloader-preview.jpg`,
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
       ...(page.schemaType === 'Article'
         ? {
             image: `${SITE_ORIGIN}/quicktok-tiktok-downloader-preview.jpg`,
-            datePublished: '2026-11-24',
-            dateModified: '2026-12-02',
             author: { '@id': `${SITE_ORIGIN}/#organization` },
             publisher: { '@id': `${SITE_ORIGIN}/#organization` },
             mainEntityOfPage: { '@id': `${page.canonicalUrl}#page` },

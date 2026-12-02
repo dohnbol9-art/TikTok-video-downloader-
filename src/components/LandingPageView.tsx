@@ -122,6 +122,26 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
               {page.intro}
             </p>
 
+            {/* Quick Summary / Featured Snippet Facts */}
+            <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs">
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Formats</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">HD MP4 / MP3</dd>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Watermark</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">Clean (No Logo)</dd>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Cost &amp; Login</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">Free · Zero Login</dd>
+              </div>
+              <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Devices</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">Android · iOS · PC</dd>
+              </div>
+            </dl>
+
             {/* Primary CTA Connecting Directly to Existing Downloader */}
             <div className="mt-6 flex flex-col gap-3 rounded-xl border border-rose-200/80 bg-rose-50/70 p-4 sm:flex-row sm:items-center sm:justify-between dark:border-rose-900/50 dark:bg-rose-950/30">
               <p className="text-xs text-slate-700 sm:text-sm dark:text-slate-200">

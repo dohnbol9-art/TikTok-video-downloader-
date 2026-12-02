@@ -37,6 +37,19 @@ app.get('/sitemap.xml', (req, res) => {
   });
 });
 
+app.get('/feed.xml', (req, res) => {
+  res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8');
+  res.setHeader('Cache-Control', 'public, max-age=3600');
+  const distFile = path.join(distPath, 'feed.xml');
+  const publicFile = path.join(publicPath, 'feed.xml');
+  const filePath = fs.existsSync(distFile) ? distFile : publicFile;
+  res.sendFile(filePath, (err) => {
+    if (err) {
+      res.status(404).send('Feed not found');
+    }
+  });
+});
+
 // Explicit HTTP 200 handlers for all dedicated English and International SEO landing pages
 for (const page of LANDING_PAGES) {
   const routes = page.slug.endsWith('/')
