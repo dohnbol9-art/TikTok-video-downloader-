@@ -17,6 +17,7 @@ import {
   LandingPageData,
   ENGLISH_GUIDE_LINKS,
   INTL_LINKS,
+  LANDING_UI_LABELS,
 } from '../seo/landingPages';
 import { Footer } from './Footer';
 import { LegalModal } from './LegalModal';
@@ -41,17 +42,19 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
     }
   };
 
+  const ui = LANDING_UI_LABELS[page.lang] || LANDING_UI_LABELS.en;
   const encodedUrl = encodeURIComponent(page.canonicalUrl);
   const encodedTitle = encodeURIComponent(page.title);
 
   useEffect(() => {
+    document.title = page.title;
     document.documentElement.lang = page.lang;
     document.documentElement.dir = page.dir;
     return () => {
       document.documentElement.lang = 'en';
       document.documentElement.dir = 'ltr';
     };
-  }, [page.lang, page.dir]);
+  }, [page.title, page.lang, page.dir]);
 
   return (
     <div
@@ -86,7 +89,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
             <button
               type="button"
               onClick={toggleTheme}
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              aria-label={theme === 'dark' ? ui.lightModeLabel : ui.darkModeLabel}
               className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-all hover:bg-slate-100 dark:border-[#252a33] dark:text-[#b8bec9] dark:hover:bg-[#15181d]"
             >
               {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
@@ -99,7 +102,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
         {/* Breadcrumb + Hero */}
         <section className="mx-auto max-w-4xl px-4 pt-6 pb-6 sm:px-6 sm:pt-8">
           <nav
-            aria-label="Breadcrumb"
+            aria-label={ui.breadcrumbLabel}
             className="mb-4 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400"
           >
             <a href="/" className="font-medium hover:text-rose-500">
@@ -125,20 +128,20 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
             {/* Quick Summary / Featured Snippet Facts */}
             <dl className="mt-5 grid grid-cols-2 gap-2.5 sm:grid-cols-4 text-xs">
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
-                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Formats</dt>
-                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">HD MP4 / MP3</dd>
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">{ui.formatsLabel}</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">{ui.formatsValue}</dd>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
-                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Watermark</dt>
-                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">Clean (No Logo)</dd>
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">{ui.watermarkLabel}</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">{ui.watermarkValue}</dd>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
-                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Cost &amp; Login</dt>
-                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">Free · Zero Login</dd>
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">{ui.costLabel}</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">{ui.costValue}</dd>
               </div>
               <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 px-3 py-2 dark:border-slate-800 dark:bg-[#0b0d10]">
-                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">Devices</dt>
-                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">Android · iOS · PC</dd>
+                <dt className="text-[10px] font-semibold text-slate-500 uppercase dark:text-slate-400">{ui.devicesLabel}</dt>
+                <dd className="mt-0.5 font-bold text-slate-900 dark:text-white">{ui.devicesValue}</dd>
               </div>
             </dl>
 
@@ -160,7 +163,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
             <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
               <span className="inline-flex items-center gap-1 font-semibold text-slate-600 dark:text-slate-300">
                 <Share2 className="h-3.5 w-3.5 text-rose-500" />
-                Share:
+                {ui.shareLabel}
               </span>
               <a
                 href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
@@ -202,12 +205,12 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
                 {copiedLink ? (
                   <>
                     <Check className="h-3 w-3 text-emerald-500" />
-                    <span>Copied</span>
+                    <span>{ui.copiedLabel}</span>
                   </>
                 ) : (
                   <>
                     <Copy className="h-3 w-3" />
-                    <span>Copy Link</span>
+                    <span>{ui.copyLinkLabel}</span>
                   </>
                 )}
               </button>
@@ -343,12 +346,13 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200">
                   <BookOpen className="h-3.5 w-3.5 text-rose-500" />
-                  Guides:
+                  {ui.guidesLabel}
                 </span>
                 {ENGLISH_GUIDE_LINKS.map((g) => (
                   <a
                     key={g.href}
                     href={g.href}
+                    hrefLang="en"
                     className={`rounded-md px-2 py-1 transition-colors ${
                       g.href === page.slug
                         ? 'bg-rose-600 font-semibold text-white'
@@ -362,10 +366,11 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200">
                   <Globe className="h-3.5 w-3.5 text-rose-500" />
-                  Languages:
+                  {ui.languagesLabel}
                 </span>
                 <a
                   href="/"
+                  hrefLang="en"
                   className="rounded-md bg-slate-100 px-2 py-1 text-slate-600 hover:text-rose-500 dark:bg-slate-800 dark:text-slate-300"
                 >
                   English
@@ -374,6 +379,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
                   <a
                     key={l.href}
                     href={l.href}
+                    hrefLang={l.href.replace(/\//g, '')}
                     className={`rounded-md px-2 py-1 transition-colors ${
                       l.href === page.slug
                         ? 'bg-rose-600 font-semibold text-white'

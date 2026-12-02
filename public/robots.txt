@@ -22,4 +22,5 @@ Allow: /
 User-agent: Yandex
 Allow: /
 
+Host: https://www.quicktok.online
 Sitemap: https://www.quicktok.online/sitemap.xml
