@@ -8,6 +8,9 @@ import {
   Sun,
   Moon,
   BookOpen,
+  Share2,
+  Check,
+  Copy,
 } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import {
@@ -26,6 +29,20 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
   const { theme, toggleTheme } = useTheme();
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
   const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleCopyPageLink = async () => {
+    try {
+      await navigator.clipboard.writeText(page.canonicalUrl);
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 2000);
+    } catch {
+      // Clipboard API unavailable in restricted context
+    }
+  };
+
+  const encodedUrl = encodeURIComponent(page.canonicalUrl);
+  const encodedTitle = encodeURIComponent(page.title);
 
   useEffect(() => {
     document.documentElement.lang = page.lang;
@@ -119,6 +136,63 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
                 <span>{page.ctaLabel}</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
+            </div>
+
+            {/* Social Sharing Links */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+              <span className="inline-flex items-center gap-1 font-semibold text-slate-600 dark:text-slate-300">
+                <Share2 className="h-3.5 w-3.5 text-rose-500" />
+                Share:
+              </span>
+              <a
+                href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 transition-colors hover:border-rose-400 hover:text-rose-500 dark:border-slate-800 dark:text-slate-300"
+              >
+                WhatsApp
+              </a>
+              <a
+                href={`https://t.me/share/url?url=${encodedUrl}&text=${encodedTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 transition-colors hover:border-rose-400 hover:text-rose-500 dark:border-slate-800 dark:text-slate-300"
+              >
+                Telegram
+              </a>
+              <a
+                href={`https://twitter.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 transition-colors hover:border-rose-400 hover:text-rose-500 dark:border-slate-800 dark:text-slate-300"
+              >
+                X / Twitter
+              </a>
+              <a
+                href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 transition-colors hover:border-rose-400 hover:text-rose-500 dark:border-slate-800 dark:text-slate-300"
+              >
+                Facebook
+              </a>
+              <button
+                type="button"
+                onClick={handleCopyPageLink}
+                className="inline-flex items-center gap-1 rounded-md border border-slate-200 px-2.5 py-1 font-medium text-slate-700 transition-colors hover:border-rose-400 hover:text-rose-500 dark:border-slate-800 dark:text-slate-300"
+              >
+                {copiedLink ? (
+                  <>
+                    <Check className="h-3 w-3 text-emerald-500" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3" />
+                    <span>Copy Link</span>
+                  </>
+                )}
+              </button>
             </div>
           </div>
         </section>

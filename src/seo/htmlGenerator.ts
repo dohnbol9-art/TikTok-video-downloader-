@@ -26,6 +26,12 @@ function buildHreflangLinks(page: LandingPageData): string {
   return `    <link rel="alternate" hreflang="en" href="${page.canonicalUrl}" />`;
 }
 
+function buildOgLocaleAlternates(page: LandingPageData): string {
+  return HREFLANG_LOCALES.filter((loc) => loc.ogLocale !== page.ogLocale)
+    .map((loc) => `    <meta property="og:locale:alternate" content="${loc.ogLocale}" />`)
+    .join('\n');
+}
+
 function buildJsonLd(page: LandingPageData): string {
   const graph: Record<string, unknown>[] = [
     {
@@ -76,6 +82,9 @@ function buildJsonLd(page: LandingPageData): string {
       isPartOf: { '@id': `${SITE_ORIGIN}/#website` },
       ...(page.schemaType === 'Article'
         ? {
+            image: `${SITE_ORIGIN}/quicktok-tiktok-downloader-preview.jpg`,
+            datePublished: '2026-11-24',
+            dateModified: '2026-12-02',
             author: { '@id': `${SITE_ORIGIN}/#organization` },
             publisher: { '@id': `${SITE_ORIGIN}/#organization` },
             mainEntityOfPage: { '@id': `${page.canonicalUrl}#page` },
@@ -228,8 +237,8 @@ export function renderLandingPageHtml(baseHtml: string, page: LandingPageData): 
     `<meta property="og:description" content="${escapeHtml(page.description)}" />`
   );
   html = html.replace(
-    /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>/i,
-    `<meta property="og:locale" content="${escapeHtml(page.ogLocale)}" />`
+    /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/?>\s*(?:<meta\s+property="og:locale:alternate"\s+content="[^"]*"\s*\/?>\s*)*/i,
+    `<meta property="og:locale" content="${escapeHtml(page.ogLocale)}" />\n${buildOgLocaleAlternates(page)}\n`
   );
 
   // 6. Update Twitter tags

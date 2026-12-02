@@ -48,24 +48,32 @@ export interface LandingPageData {
 
 export const SITE_ORIGIN = 'https://www.quicktok.online';
 
-export const HREFLANG_LOCALES: Array<{ code: string; href: string; label: string }> = [
-  { code: 'en', href: `${SITE_ORIGIN}/`, label: 'English' },
-  { code: 'es', href: `${SITE_ORIGIN}/es/`, label: 'Español' },
-  { code: 'pt', href: `${SITE_ORIGIN}/pt/`, label: 'Português' },
-  { code: 'fr', href: `${SITE_ORIGIN}/fr/`, label: 'Français' },
-  { code: 'de', href: `${SITE_ORIGIN}/de/`, label: 'Deutsch' },
-  { code: 'ar', href: `${SITE_ORIGIN}/ar/`, label: 'العربية' },
-  { code: 'id', href: `${SITE_ORIGIN}/id/`, label: 'Bahasa Indonesia' },
+export const HREFLANG_LOCALES: Array<{ code: string; href: string; label: string; ogLocale: string }> = [
+  { code: 'en', href: `${SITE_ORIGIN}/`, label: 'English', ogLocale: 'en_US' },
+  { code: 'es', href: `${SITE_ORIGIN}/es/`, label: 'Español', ogLocale: 'es_ES' },
+  { code: 'pt', href: `${SITE_ORIGIN}/pt/`, label: 'Português', ogLocale: 'pt_BR' },
+  { code: 'fr', href: `${SITE_ORIGIN}/fr/`, label: 'Français', ogLocale: 'fr_FR' },
+  { code: 'de', href: `${SITE_ORIGIN}/de/`, label: 'Deutsch', ogLocale: 'de_DE' },
+  { code: 'ar', href: `${SITE_ORIGIN}/ar/`, label: 'العربية', ogLocale: 'ar_AR' },
+  { code: 'id', href: `${SITE_ORIGIN}/id/`, label: 'Bahasa Indonesia', ogLocale: 'id_ID' },
+  { code: 'ja', href: `${SITE_ORIGIN}/ja/`, label: '日本語', ogLocale: 'ja_JP' },
+  { code: 'tr', href: `${SITE_ORIGIN}/tr/`, label: 'Türkçe', ogLocale: 'tr_TR' },
+  { code: 'vi', href: `${SITE_ORIGIN}/vi/`, label: 'Tiếng Việt', ogLocale: 'vi_VN' },
+  { code: 'hi', href: `${SITE_ORIGIN}/hi/`, label: 'हिन्दी', ogLocale: 'hi_IN' },
 ];
 
 export const ENGLISH_GUIDE_LINKS: InternalLinkItem[] = [
   { label: 'TikTok Downloader Without Watermark', href: '/tiktok-downloader-without-watermark' },
   { label: 'TikTok Video Downloader HD', href: '/tiktok-video-downloader-hd' },
+  { label: 'TikTok Video Downloader No Watermark HD', href: '/tiktok-video-downloader-no-watermark-hd' },
+  { label: 'TikTok Video Downloader Online', href: '/tiktok-video-downloader-online' },
+  { label: 'Batch TikTok Downloader', href: '/batch-tiktok-downloader' },
   { label: 'TikTok to MP3 Converter', href: '/tiktok-to-mp3' },
+  { label: 'TikTok MP4 Downloader', href: '/tiktok-mp4-downloader' },
   { label: 'Download TikTok Videos on iPhone', href: '/download-tiktok-videos-iphone' },
   { label: 'Download TikTok Videos on Android', href: '/download-tiktok-videos-android' },
+  { label: 'Save TikTok Videos on PC & Mac', href: '/save-tiktok-videos-pc' },
   { label: 'How to Download TikTok Videos', href: '/how-to-download-tiktok-videos' },
-  { label: 'TikTok MP4 Downloader', href: '/tiktok-mp4-downloader' },
 ];
 
 export const INTL_LINKS: InternalLinkItem[] = [
@@ -75,6 +83,10 @@ export const INTL_LINKS: InternalLinkItem[] = [
   { label: 'Deutsch', href: '/de/' },
   { label: 'العربية', href: '/ar/' },
   { label: 'Bahasa Indonesia', href: '/id/' },
+  { label: '日本語', href: '/ja/' },
+  { label: 'Türkçe', href: '/tr/' },
+  { label: 'Tiếng Việt', href: '/vi/' },
+  { label: 'हिन्दी', href: '/hi/' },
 ];
 
 export const LANDING_PAGES: LandingPageData[] = [
@@ -704,8 +716,344 @@ export const LANDING_PAGES: LandingPageData[] = [
     schemaType: 'WebPage',
   },
 
+  {
+    slug: '/batch-tiktok-downloader',
+    outputPath: 'batch-tiktok-downloader.html',
+    category: 'guide',
+    lang: 'en',
+    dir: 'ltr',
+    ogLocale: 'en_US',
+    title: 'Batch TikTok Video Downloader (Multiple Links) - QuickTok',
+    description:
+      'Download multiple TikTok videos at once with QuickTok Batch Mode. Paste multiple TikTok links, choose HD MP4 without watermark or MP3, and save fast online.',
+    canonicalUrl: `${SITE_ORIGIN}/batch-tiktok-downloader`,
+    kicker: 'Multi-Link Queue Tool',
+    h1: 'Batch TikTok Video Downloader',
+    intro:
+      'Need to save several of your own edits or permitted TikTok clips together? QuickTok includes a built-in Batch Mode queue so you can paste multiple TikTok links at once instead of processing them one by one.',
+    ctaLabel: 'Launch Batch TikTok Downloader',
+    ctaSubtext: 'Select Batch Mode (Multi) at the top of the QuickTok downloader card.',
+    homeLabel: 'Home',
+    stepsHeading: 'How to Download Multiple TikTok Videos at Once',
+    steps: [
+      {
+        title: 'Switch to Batch Mode (Multi)',
+        description:
+          'Open the QuickTok homepage downloader and tap the Batch Mode (Multi) tab next to Single Link.',
+      },
+      {
+        title: 'Paste multiple TikTok URLs (one per line)',
+        description:
+          'Enter each public TikTok link (`tiktok.com/@user/video/...`, `vm.tiktok.com`, or `vt.tiktok.com`) on its own line and click Process Links.',
+      },
+      {
+        title: 'Select videos and click One-Click Download',
+        description:
+          'Review the processed cards, check or uncheck items in your queue, and tap One-Click Download to save your selected MP4 files cleanly.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Built-In Queue Processing Without Browser Extensions',
+        paragraphs: [
+          'Most online TikTok downloaders force you to repeat copy-paste steps for every single clip or ask you to install questionable desktop software. QuickTok processes multiple links in safe parallel chunks right inside your browser.',
+          'Each item in the queue supports individual format cards (1080p HD MP4, Standard MP4, or MP3 audio) as well as checkboxes so you stay in control before saving.',
+        ],
+        bullets: [
+          'Controlled chunked processing prevents rate-limit spikes and keeps pages responsive',
+          'Smart delay between triggered saves helps browsers allow multiple downloads smoothly',
+          'Supports mixed full `tiktok.com` URLs and mobile `vm.tiktok.com` / `vt.tiktok.com` links',
+          'Zero account registration or desktop installer required',
+        ],
+      },
+    ],
+    faqHeading: 'Batch TikTok Downloader FAQs',
+    faqs: [
+      {
+        question: 'Can I select which videos to download after processing a batch?',
+        answer:
+          'Yes. Each processed video card has a selection checkbox plus a Select All / Deselect toggle before you click One-Click Download.',
+      },
+      {
+        question: 'Does Chrome block multiple simultaneous downloads?',
+        answer:
+          'QuickTok pauses briefly between each file in One-Click Download mode. If Chrome asks to "Download multiple files", tap Allow so all selected videos save cleanly.',
+      },
+      {
+        question: 'Can I batch download videos without watermark in HD?',
+        answer:
+          'Yes. One-Click Download prioritizes 1080p HD (No Watermark) MP4 when available, and each card also lets you pick Standard MP4 or MP3 individually.',
+      },
+      {
+        question: 'Does Batch Mode work on Android and iPhone?',
+        answer:
+          'Batch processing works in mobile browsers, though desktop Chrome/Edge/Safari handle multi-file queues fastest due to mobile browser pop-up download limits.',
+      },
+    ],
+    relatedHeading: 'More QuickTok Tools & Guides',
+    relatedLinks: [
+      { label: 'TikTok Downloader Without Watermark', href: '/tiktok-downloader-without-watermark' },
+      { label: 'TikTok Video Downloader No Watermark HD', href: '/tiktok-video-downloader-no-watermark-hd' },
+      { label: 'Save TikTok Videos on PC & Mac', href: '/save-tiktok-videos-pc' },
+      { label: 'How to Download TikTok Videos', href: '/how-to-download-tiktok-videos' },
+    ],
+    schemaType: 'WebPage',
+  },
+
+  {
+    slug: '/tiktok-video-downloader-online',
+    outputPath: 'tiktok-video-downloader-online.html',
+    category: 'guide',
+    lang: 'en',
+    dir: 'ltr',
+    ogLocale: 'en_US',
+    title: 'Free TikTok Video Downloader Online (No App / APK) - QuickTok',
+    description:
+      'Use QuickTok free TikTok video downloader online directly in Chrome or Safari. Save MP4 videos without watermark and MP3 audio with zero app or APK install.',
+    canonicalUrl: `${SITE_ORIGIN}/tiktok-video-downloader-online`,
+    kicker: '100% Browser-Based Utility',
+    h1: 'Free TikTok Video Downloader Online (No App Required)',
+    intro:
+      'Download publicly accessible TikTok videos directly online in your web browser—without installing risky third-party APKs, Play Store clones, or desktop software.',
+    ctaLabel: 'Use Online Downloader Free',
+    ctaSubtext: 'Works instantly in Chrome, Safari, Edge, Samsung Internet, and Firefox.',
+    homeLabel: 'Home',
+    stepsHeading: 'How to Save TikTok Videos Online Without Installing an App',
+    steps: [
+      {
+        title: 'Copy any public TikTok video link',
+        description:
+          'In TikTok, tap Share and Copy Link on the public video you want to save.',
+      },
+      {
+        title: 'Open QuickTok in your web browser',
+        description:
+          'Go to www.quicktok.online on your phone or computer, paste the link, and press Download Now.',
+      },
+      {
+        title: 'Save clean MP4 or MP3 online',
+        description:
+          'Choose 1080p HD (No Watermark), Standard MP4, or MP3 audio. Your file saves directly to your Downloads folder or Gallery.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Why Online Browser Downloading Is Safer Than APK Apps',
+        paragraphs: [
+          'Many users search for a TikTok video downloader APK without realizing that unofficial APK files often ask for storage, notification, or background tracking permissions. An online web downloader like QuickTok requires zero installation and zero device storage overhead.',
+          'All processing runs over standard HTTPS inside your existing browser sandbox, keeping your device clean while giving you immediate MP4 and MP3 downloads.',
+        ],
+        bullets: [
+          'Zero APK downloads, zero Play Store / App Store clutter, zero Chrome extensions',
+          'Works identically across Android, iPhone, iPad, Windows PC, Mac, and Linux',
+          'Includes local-only Download History stored privately in your browser',
+          'Completely free with no login or paid subscription tier',
+        ],
+      },
+    ],
+    faqHeading: 'Online TikTok Downloader FAQs',
+    faqs: [
+      {
+        question: 'Is QuickTok free to use online with no registration?',
+        answer:
+          'Yes. QuickTok is 100% free online and never asks for an email address, TikTok login, or payment details.',
+      },
+      {
+        question: 'Can I replace a TikTok downloader APK with QuickTok on Android?',
+        answer:
+          'Yes. Just open QuickTok in Android Chrome or Samsung Internet—you can even tap Add to Home Screen from Chrome to launch it like a lightweight web app.',
+      },
+      {
+        question: 'Does QuickTok work on desktop browsers as well as phones?',
+        answer:
+          'Yes. Desktop Chrome, Microsoft Edge, Safari, Firefox, and Brave are all fully supported.',
+      },
+      {
+        question: 'Can I save both HD video and MP3 online?',
+        answer:
+          'Yes. QuickTok displays available MP4 video qualities alongside an Original Audio MP3 option whenever separated audio is present.',
+      },
+    ],
+    relatedHeading: 'Helpful QuickTok Guides',
+    relatedLinks: [
+      { label: 'Download TikTok Videos on Android', href: '/download-tiktok-videos-android' },
+      { label: 'Download TikTok Videos on iPhone', href: '/download-tiktok-videos-iphone' },
+      { label: 'TikTok Video Downloader No Watermark HD', href: '/tiktok-video-downloader-no-watermark-hd' },
+      { label: 'Batch TikTok Downloader', href: '/batch-tiktok-downloader' },
+    ],
+    schemaType: 'WebPage',
+  },
+
+  {
+    slug: '/tiktok-video-downloader-no-watermark-hd',
+    outputPath: 'tiktok-video-downloader-no-watermark-hd.html',
+    category: 'guide',
+    lang: 'en',
+    dir: 'ltr',
+    ogLocale: 'en_US',
+    title: 'TikTok Video Downloader No Watermark HD 1080p - QuickTok',
+    description:
+      'Download TikTok videos with no watermark in HD 1080p MP4 resolution. QuickTok preserves original clarity cleanly without logo overlays or registration.',
+    canonicalUrl: `${SITE_ORIGIN}/tiktok-video-downloader-no-watermark-hd`,
+    kicker: 'No Watermark · Full HD',
+    h1: 'TikTok Video Downloader No Watermark HD',
+    intro:
+      'Get both clean framing and Full HD 1080p sharpness in one step. QuickTok retrieves original watermark-free HD streams for publicly shared TikTok videos whenever supplied by the source.',
+    ctaLabel: 'Download No Watermark HD',
+    ctaSubtext: 'Paste any TikTok share URL on QuickTok to fetch 1080p HD (No Watermark).',
+    homeLabel: 'Home',
+    stepsHeading: 'How to Save No-Watermark HD TikTok Videos',
+    steps: [
+      {
+        title: 'Copy the TikTok video URL',
+        description:
+          'Tap Share > Copy Link on any public TikTok video in the mobile app or desktop browser.',
+      },
+      {
+        title: 'Paste the URL into QuickTok',
+        description:
+          'Paste your link into the QuickTok search input and click Download Now.',
+      },
+      {
+        title: 'Select 1080p HD (No Watermark)',
+        description:
+          'Click Download on the highlighted 1080p HD (No Watermark) card to save the unbranded MP4 file directly to your device.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Clean Frame Quality Without Re-Compression',
+        paragraphs: [
+          'Some tools try to hide the TikTok logo by blurring corners or cropping the picture, which ruins vertical composition and cuts off captions. QuickTok accesses the clean unwatermarked source stream directly so every pixel of the original HD frame stays intact.',
+          'Before your download begins, QuickTok shows the file size and real-time MB/s stream progress so you always know you are receiving the full HD `.mp4` file.',
+        ],
+        bullets: [
+          'No TikTok username bounce or corner logo watermark when provided by stream',
+          'Full 1080p HD MP4 option plus faster Standard Quality MP4 option',
+          'Automatic MP3 audio extraction option included on the same result card',
+          'Direct "Save to Phone Gallery" button for iOS and Android browsers',
+        ],
+      },
+    ],
+    faqHeading: 'No Watermark HD Download FAQs',
+    faqs: [
+      {
+        question: 'Does QuickTok deliver true 1080p HD without watermark?',
+        answer:
+          'Whenever the upstream TikTok video was uploaded in 1080p and exposes a watermark-free HD stream, QuickTok delivers that exact original MP4 file.',
+      },
+      {
+        question: 'How can I tell if the file is HD before saving?',
+        answer:
+          'QuickTok displays the quality label (1080p HD No Watermark) and estimated file size right inside the format card.',
+      },
+      {
+        question: 'Does it work on both desktop and mobile?',
+        answer:
+          'Yes. You can download no-watermark HD MP4 videos on Windows, Mac, iPhone Safari, and Android Chrome.',
+      },
+      {
+        question: 'What if I want the original video with creator handle instead?',
+        answer:
+          'QuickTok focuses on clean watermark-free streams for personal archiving and editing; creator nickname and @username are displayed cleanly on the QuickTok preview card.',
+      },
+    ],
+    relatedHeading: 'Related HD & MP4 Guides',
+    relatedLinks: [
+      { label: 'TikTok Downloader Without Watermark', href: '/tiktok-downloader-without-watermark' },
+      { label: 'TikTok Video Downloader HD', href: '/tiktok-video-downloader-hd' },
+      { label: 'TikTok MP4 Downloader', href: '/tiktok-mp4-downloader' },
+      { label: 'Batch TikTok Downloader', href: '/batch-tiktok-downloader' },
+    ],
+    schemaType: 'WebPage',
+  },
+
+  {
+    slug: '/save-tiktok-videos-pc',
+    outputPath: 'save-tiktok-videos-pc.html',
+    category: 'guide',
+    lang: 'en',
+    dir: 'ltr',
+    ogLocale: 'en_US',
+    title: 'Save TikTok Videos on PC & Mac (Windows / Chrome) - QuickTok',
+    description:
+      'Download and save public TikTok videos on Windows PC, Mac, or Linux without watermark in HD MP4 or MP3. Fast browser tool for Chrome, Edge, and Safari.',
+    canonicalUrl: `${SITE_ORIGIN}/save-tiktok-videos-pc`,
+    kicker: 'Windows, macOS & Linux Guide',
+    h1: 'Save TikTok Videos on PC & Mac',
+    intro:
+      'Archive your TikTok uploads or permitted clips straight onto your Windows desktop or MacBook in Full HD MP4 or MP3—using Chrome, Edge, Safari, or Firefox without installing desktop programs.',
+    ctaLabel: 'Download on PC & Mac Now',
+    ctaSubtext: 'Supports Ctrl+V quick pasting and multi-link Batch Mode on desktop browsers.',
+    homeLabel: 'Home',
+    stepsHeading: 'How to Download TikTok Videos on Computer (Windows & Mac)',
+    steps: [
+      {
+        title: 'Copy the TikTok link from your browser',
+        description:
+          'Open tiktok.com on your computer, open a public video you want to save, and copy the URL from the address bar or Share > Copy link.',
+      },
+      {
+        title: 'Paste with Ctrl+V (or Cmd+V) in QuickTok',
+        description:
+          'Visit www.quicktok.online, click Paste or press Ctrl+V / Cmd+V in the input box, and press Enter or Download Now.',
+      },
+      {
+        title: 'Save MP4 or MP3 to your Downloads folder',
+        description:
+          'Click Download on 1080p HD (No Watermark), Standard Quality MP4, or MP3 Audio. Your browser saves the file straight to your computer.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Optimized for Desktop Creators and Video Editors',
+        paragraphs: [
+          'Saving directly on Windows or macOS makes it easy to organize assets into project folders, inspect frame clarity on a large monitor, or import `.mp4` and `.mp3` files into Premiere Pro, DaVinci Resolve, CapCut Desktop, or Final Cut Pro.',
+          'With QuickTok’s Batch Mode, desktop users can queue several URLs at once and review local Download History anytime.',
+        ],
+        bullets: [
+          'Direct keyboard shortcut support (press Enter after pasting to start immediately)',
+          'Clean filenames formatted as `quicktok_username_videoid.mp4`',
+          'High-speed streaming directly into your browser Downloads directory',
+          'Works on Windows 10/11, macOS, Chromebook, and Linux desktops',
+        ],
+      },
+    ],
+    faqHeading: 'PC & Mac TikTok Downloader FAQs',
+    faqs: [
+      {
+        question: 'Where do saved TikTok videos go on Windows and Mac?',
+        answer:
+          'Chrome, Edge, Safari, and Firefox automatically save `.mp4` and `.mp3` files into your computer’s default Downloads folder.',
+      },
+      {
+        question: 'Do I need a Chrome extension to save TikTok videos on PC?',
+        answer:
+          'No extension is needed. QuickTok runs completely in your browser tab without slowing down Chrome or requesting tab permissions.',
+      },
+      {
+        question: 'Can I download multiple TikTok videos at once on my computer?',
+        answer:
+          'Yes. Switch to Batch Mode (Multi), paste one URL per line, click Process Links, and trigger One-Click Download.',
+      },
+      {
+        question: 'Are QuickTok MP4 downloads compatible with Windows Media Player and QuickTime?',
+        answer:
+          'Yes. QuickTok delivers standard `.mp4` video and `.mp3` audio streams supported out of the box on both Windows and macOS.',
+      },
+    ],
+    relatedHeading: 'Explore Mobile & Format Guides',
+    relatedLinks: [
+      { label: 'Batch TikTok Downloader', href: '/batch-tiktok-downloader' },
+      { label: 'TikTok MP4 Downloader', href: '/tiktok-mp4-downloader' },
+      { label: 'Download TikTok Videos on iPhone', href: '/download-tiktok-videos-iphone' },
+      { label: 'Download TikTok Videos on Android', href: '/download-tiktok-videos-android' },
+    ],
+    schemaType: 'Article',
+  },
+
   // =========================================================================
-  // TASK 2: 6 TRANSLATED INTERNATIONAL SEO LANDING PAGES
+  // TASK 2: TRANSLATED INTERNATIONAL SEO LANDING PAGES
   // =========================================================================
   {
     slug: '/es/',
@@ -1237,6 +1585,344 @@ export const LANDING_PAGES: LandingPageData[] = [
       { label: 'Español', href: '/es/' },
       { label: 'Português', href: '/pt/' },
       { label: 'العربية', href: '/ar/' },
+    ],
+    schemaType: 'WebPage',
+  },
+
+  {
+    slug: '/ja/',
+    outputPath: 'ja/index.html',
+    category: 'intl',
+    lang: 'ja',
+    dir: 'ltr',
+    ogLocale: 'ja_JP',
+    title: 'TikTok 動画 保存 透かしなし HD 無料ダウンローダー - QuickTok',
+    description:
+      'TikTokの公開動画をロゴ・透かし（ウォーターマーク）なしで高画質1080p MP4保存、またはMP3音声抽出が無料でできるオンラインツール。iPhone・Android・PC対応。',
+    canonicalUrl: `${SITE_ORIGIN}/ja/`,
+    kicker: '無料オンラインツール',
+    h1: 'TikTok 動画を透かしなしで保存 (HD高画質)',
+    intro:
+      'QuickTokは、アプリや拡張機能のインストール不要で、公開されているTikTok動画をウォーターマーク（透かし・ID表示）なしのFull HD MP4形式やMP3音声としてブラウザから直接保存できる無料ダウンローダーです。',
+    ctaLabel: 'QuickTok ダウンローダーを開く',
+    ctaSubtext: 'メインツールの入力欄にTikTok動画のURLを貼り付けてすぐ保存できます。',
+    homeLabel: 'ホーム',
+    stepsHeading: 'TikTok動画を3ステップで保存する方法',
+    steps: [
+      {
+        title: 'TikTok動画のリンクをコピー',
+        description:
+          'TikTokアプリまたはブラウザで保存したい公開動画を開き、「シェア」＞「リンクをコピー」をタップします。',
+      },
+      {
+        title: 'QuickTokにURLを貼り付け',
+        description:
+          'QuickTokの入力欄にURL（tiktok.com / vm.tiktok.com / vt.tiktok.com）を貼り付け、「Download Now」をクリックします。',
+      },
+      {
+        title: 'MP4高画質またはMP3を選択して保存',
+        description:
+          '「1080p HD (No Watermark)」「Standard Quality」「Original Audio (MP3)」から好みの形式を選んで端末に保存します。',
+      },
+    ],
+    sections: [
+      {
+        heading: 'QuickTok 日本語版が選ばれる理由',
+        paragraphs: [
+          'アカウント登録や怪しいアプリの導入は一切不要です。QuickTokは動画データをサーバーに永続保存せず、お使いのブラウザへ直接リアルタイムでストリーミング転送します。',
+        ],
+        bullets: [
+          '元動画が対応している場合、TikTokロゴ・ユーザー名なしの1080p Full HD MP4保存が可能',
+          'BGMやオリジナル音源をMP3音声ファイルとしてそのまま保存可能',
+          '複数URLをまとめて処理できる「Batch Mode（一括処理）」に対応',
+          'iPhone Safari (iOS 13以降)・Android Chrome・Windows・Macすべてで利用可能',
+        ],
+      },
+      {
+        heading: '保存した動画・音声の保存先',
+        paragraphs: [
+          'AndroidスマホやWindows・Macパソコンでは標準の「ダウンロード」フォルダ（およびギャラリー）に保存されます。iPhone / iPadではSafariから「ファイル」アプリのダウンロードフォルダ、または「Save to Phone Gallery」経由で写真アプリへ保存できます。',
+        ],
+      },
+    ],
+    faqHeading: 'よくある質問（FAQ）',
+    faqs: [
+      {
+        question: 'QuickTokの利用は完全に無料ですか？',
+        answer:
+          'はい。ブラウザ上で無料かつ会員登録なしで利用できます。',
+      },
+      {
+        question: '非公開アカウントのTikTok動画もダウンロードできますか？',
+        answer:
+          'いいえ。QuickTokはプライバシー設定と著作権を尊重しており、公開されている動画URLのみ処理します。',
+      },
+      {
+        question: 'iPhoneの写真アプリ（カメラロール）に保存できますか？',
+        answer:
+          'はい。iOS 13以降のSafariでダウンロード、または「Save to Phone Gallery」から「ビデオを保存」を選ぶことで写真アプリに保存できます。',
+      },
+      {
+        question: 'サーバーにダウンロードした動画は残りますか？',
+        answer:
+          'いいえ。QuickTokのサーバー上にユーザー動画や履歴は保存されません。',
+      },
+    ],
+    relatedHeading: 'その他の言語・ガイド',
+    relatedLinks: [
+      { label: 'QuickTok トップページ (English)', href: '/' },
+      { label: 'Bahasa Indonesia', href: '/id/' },
+      { label: 'Español', href: '/es/' },
+      { label: 'Tiếng Việt', href: '/vi/' },
+    ],
+    schemaType: 'WebPage',
+  },
+
+  {
+    slug: '/tr/',
+    outputPath: 'tr/index.html',
+    category: 'intl',
+    lang: 'tr',
+    dir: 'ltr',
+    ogLocale: 'tr_TR',
+    title: 'TikTok Video İndir Filigransız ve Logosuz HD - QuickTok',
+    description:
+      'TikTok videolarını filigransız ve logosuz olarak Full HD 1080p MP4 veya MP3 ses formatında ücretsiz indirin. iPhone, Android ve PC tarayıcısında hızlı çalışır.',
+    canonicalUrl: `${SITE_ORIGIN}/tr/`,
+    kicker: 'Ücretsiz Çevrimiçi Araç',
+    h1: 'TikTok Video İndir (Filigransız & HD)',
+    intro:
+      'QuickTok, herkese açık TikTok videolarını filigran ve kullanıcı adı olmadan Full HD 1080p MP4 kalitesinde kaydetmenizi veya MP3 ses dosyasına dönüştürmenizi sağlayan ücretsiz bir tarayıcı aracıdır.',
+    ctaLabel: 'QuickTok İndiriciyi Aç',
+    ctaSubtext: 'Hemen indirmek için TikTok video bağlantısını ana araca yapıştırın.',
+    homeLabel: 'Ana Sayfa',
+    stepsHeading: '3 Adımda Filigransız TikTok Video İndirme',
+    steps: [
+      {
+        title: 'TikTok video bağlantısını kopyalayın',
+        description:
+          'TikTok uygulamasından veya web sitesinden herkese açık videoyu açın, Paylaş > Bağlantıyı kopyala seçeneğine dokunun.',
+      },
+      {
+        title: 'Bağlantıyı QuickTok’a yapıştırın',
+        description:
+          'Kopyaladığınız linki (tiktok.com, vm.tiktok.com veya vt.tiktok.com) QuickTok arama kutusuna yapıştırın ve Download Now butonuna basın.',
+      },
+      {
+        title: 'MP4 HD veya MP3 formatını seçip kaydedin',
+        description:
+          '1080p HD (No Watermark), Standart MP4 veya Original Audio MP3 seçeneklerinden birini indirip cihazınıza kaydedin.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'QuickTok Özellikleri',
+        paragraphs: [
+          'Herhangi bir APK veya uygulama yüklemeye gerek kalmadan doğrudan Chrome, Safari ve Edge tarayıcılarında çalışır. Videolar sunucularımızda kalıcı olarak saklanmaz.',
+        ],
+        bullets: [
+          'Kaynak akışta mevcut olduğunda logosuz 1080p Full HD MP4 indirme',
+          'Arka plan müziklerini ve sesleri MP3 olarak ayrı indirme imkanı',
+          'Birden fazla linki aynı anda işleyen Toplu İndirme (Batch Mode) desteği',
+          'Android, iPhone/iPad (Safari iOS 13+), Windows ve Mac ile tam uyumlu',
+        ],
+      },
+    ],
+    faqHeading: 'Sıkça Sorulan Sorular (SSS)',
+    faqs: [
+      {
+        question: 'QuickTok ile TikTok video indirmek ücretsiz mi?',
+        answer:
+          'Evet, QuickTok ücretsizdir ve hesap açmanızı veya abonelik almanızı gerektirmez.',
+      },
+      {
+        question: 'Gizli hesaplardaki videolar indirilebilir mi?',
+        answer:
+          'Hayır. QuickTok gizlilik kurallarına uyar ve yalnızca herkese açık videolara erişir.',
+      },
+      {
+        question: 'İndirilen videolar telefonda nereye kaydedilir?',
+        answer:
+          'Android ve bilgisayarda İndirilenler (Downloads) klasörüne ve Galeriye kaydedilir. iPhone’da Safari üzerinden Dosyalar uygulamasına veya Fotoğraflar’a kaydedebilirsiniz.',
+      },
+      {
+        question: 'Sadece TikTok sesini MP3 olarak indirebilir miyim?',
+        answer:
+          'Evet, kaynakta ayrı ses akışı bulunduğunda MP3 indirme seçeneği otomatik olarak gösterilir.',
+      },
+    ],
+    relatedHeading: 'Diğer Diller ve Rehberler',
+    relatedLinks: [
+      { label: 'QuickTok Ana Sayfa (English)', href: '/' },
+      { label: 'العربية', href: '/ar/' },
+      { label: 'Deutsch', href: '/de/' },
+      { label: 'Español', href: '/es/' },
+    ],
+    schemaType: 'WebPage',
+  },
+
+  {
+    slug: '/vi/',
+    outputPath: 'vi/index.html',
+    category: 'intl',
+    lang: 'vi',
+    dir: 'ltr',
+    ogLocale: 'vi_VN',
+    title: 'Tải Video TikTok Không Logo Watermark Full HD - QuickTok',
+    description:
+      'Công cụ tải video TikTok không logo, không dính watermark chất lượng Full HD 1080p MP4 hoặc tách nhạc MP3 miễn phí trên điện thoại iPhone, Android và máy tính.',
+    canonicalUrl: `${SITE_ORIGIN}/vi/`,
+    kicker: 'Công Cụ Trực Tuyến Miễn Phí',
+    h1: 'Tải Video TikTok Không Logo (Watermark)',
+    intro:
+      'QuickTok giúp bạn tải xuống video TikTok công khai không dính logo, không hình mờ với chất lượng MP4 Full HD 1080p hoặc tách file âm thanh MP3 trực tiếp trên trình duyệt mà không cần cài ứng dụng.',
+    ctaLabel: 'Mở Công Cụ Tải QuickTok',
+    ctaSubtext: 'Dán đường dẫn video TikTok vào trang chính để tải ngay.',
+    homeLabel: 'Trang chủ',
+    stepsHeading: 'Hướng Dẫn Tải Video TikTok Không Logo Trong 3 Bước',
+    steps: [
+      {
+        title: 'Sao chép liên kết video TikTok',
+        description:
+          'Mở ứng dụng hoặc trang web TikTok, chọn video công khai bạn được phép lưu, nhấn Chia sẻ rồi chọn Sao chép liên kết.',
+      },
+      {
+        title: 'Dán link vào QuickTok',
+        description:
+          'Dán đường dẫn (tiktok.com, vm.tiktok.com hoặc vt.tiktok.com) vào ô nhập trên QuickTok và nhấn Download Now.',
+      },
+      {
+        title: 'Chọn định dạng MP4 HD hoặc MP3',
+        description:
+          'Chọn 1080p HD (No Watermark), MP4 tiêu chuẩn hoặc Original Audio MP3 để lưu trực tiếp về thiết bị.',
+      },
+    ],
+    sections: [
+      {
+        heading: 'Tính Năng Nổi Bật Của QuickTok',
+        paragraphs: [
+          'QuickTok hoạt động hoàn toàn trên trình duyệt web Chrome, Safari, Cốc Cốc và Edge. Hệ thống truyền luồng trực tiếp về máy bạn và không lưu trữ bản sao video trên máy chủ.',
+        ],
+        bullets: [
+          'Tải video MP4 Full HD 1080p sắc nét không dính logo hay ID người dùng khi nguồn hỗ trợ',
+          'Hỗ trợ tách nhạc nền và âm thanh TikTok sang file MP3 tiện lợi',
+          'Chế độ Batch Mode xử lý cùng lúc nhiều liên kết video TikTok',
+          'Tương thích Android (Chrome), iPhone/iPad (Safari iOS 13+), Windows và macOS',
+        ],
+      },
+    ],
+    faqHeading: 'Câu Hỏi Thường Gặp (FAQ)',
+    faqs: [
+      {
+        question: 'Tải video TikTok trên QuickTok có mất phí không?',
+        answer:
+          'Không. QuickTok hoàn toàn miễn phí, không cần đăng nhập tài khoản hay cài đặt phần mềm.',
+      },
+      {
+        question: 'Có thể tải video từ tài khoản TikTok riêng tư không?',
+        answer:
+          'Không. QuickTok tôn trọng quyền riêng tư và bản quyền, chỉ hỗ trợ các video được chia sẻ công khai.',
+      },
+      {
+        question: 'Video sau khi tải về nằm ở đâu trên điện thoại?',
+        answer:
+          'Trên Android, file lưu vào thư mục Tải xuống (Downloads) và hiển thị trong Thư viện ảnh. Trên iPhone, Safari lưu vào ứng dụng Tệp (Files) hoặc bạn có thể chọn Save to Phone Gallery để lưu vào Ảnh.',
+      },
+      {
+        question: 'QuickTok có lưu lại lịch sử hay file của tôi trên máy chủ không?',
+        answer:
+          'Không. Lịch sử tải chỉ lưu cục bộ trong trình duyệt của bạn và không bao giờ tải lên máy chủ.',
+      },
+    ],
+    relatedHeading: 'Ngôn Ngữ & Hướng Dẫn Khác',
+    relatedLinks: [
+      { label: 'QuickTok Chính (English)', href: '/' },
+      { label: 'Bahasa Indonesia', href: '/id/' },
+      { label: '日本語', href: '/ja/' },
+      { label: 'Español', href: '/es/' },
+    ],
+    schemaType: 'WebPage',
+  },
+
+  {
+    slug: '/hi/',
+    outputPath: 'hi/index.html',
+    category: 'intl',
+    lang: 'hi',
+    dir: 'ltr',
+    ogLocale: 'hi_IN',
+    title: 'टिकटॉक वीडियो डाउनलोडर बिना वॉटरमार्क HD - QuickTok',
+    description:
+      'बिना वॉटरमार्क के पब्लिक टिकटॉक वीडियो Full HD 1080p MP4 में डाउनलोड करें या MP3 ऑडियो सेव करें। Android, iPhone और PC ब्राउज़र पर बिल्कुल मुफ्त।',
+    canonicalUrl: `${SITE_ORIGIN}/hi/`,
+    kicker: 'मुफ्त ऑनलाइन टूल',
+    h1: 'टिकटॉक वीडियो डाउनलोडर बिना वॉटरमार्क (HD MP4)',
+    intro:
+      'QuickTok की मदद से आप बिना किसी ऐप या APK को इंस्टॉल किए, सीधे अपने मोबाइल या कंप्यूटर ब्राउज़र से पब्लिक टिकटॉक वीडियो को बिना वॉटरमार्क के 1080p HD MP4 या MP3 ऑडियो में सेव कर सकते हैं।',
+    ctaLabel: 'QuickTok डाउनलोडर खोलें',
+    ctaSubtext: 'तुरंत सेव करने के लिए मुख्य टूल में टिकटॉक वीडियो लिंक पेस्ट करें।',
+    homeLabel: 'होम',
+    stepsHeading: '3 आसान चरणों में टिकटॉक वीडियो कैसे डाउनलोड करें',
+    steps: [
+      {
+        title: 'टिकटॉक वीडियो का लिंक कॉपी करें',
+        description:
+          'टिकटॉक ऐप या वेबसाइट खोलें, पब्लिक वीडियो पर Share दबाएं और Copy Link चुनें।',
+      },
+      {
+        title: 'QuickTok में लिंक पेस्ट करें',
+        description:
+          'QuickTok होमपेज के सर्च बॉक्स में URL (tiktok.com, vm.tiktok.com, या vt.tiktok.com) पेस्ट करें और Download Now पर क्लिक करें।',
+      },
+      {
+        title: 'MP4 HD या MP3 फ़ॉर्मेट चुनें',
+        description:
+          'अपने फोन या कंप्यूटर में सीधे सेव करने के लिए 1080p HD (No Watermark), स्टैंडर्ड MP4 या Original Audio MP3 चुनें।',
+      },
+    ],
+    sections: [
+      {
+        heading: 'QuickTok ऑनलाइन डाउनलोडर की खास बातें',
+        paragraphs: [
+          'QuickTok पूरी तरह ब्राउज़र पर काम करता है और सर्वर पर आपका कोई वीडियो स्थायी रूप से सेव नहीं करता। किसी लॉगिन या पेड सब्सक्रिप्शन की आवश्यकता नहीं है।',
+        ],
+        bullets: [
+          'सोर्स स्ट्रीम उपलब्ध होने पर बिना वॉटरमार्क के 1080p Full HD MP4 डाउनलोड',
+          'ओरिजिनल बैकग्राउंड म्यूज़िक और साउंड को MP3 फॉर्मेट में सेव करने की सुविधा',
+          'एक साथ कई लिंक प्रोसेस करने के लिए Batch Mode सपोर्ट',
+          'Android Chrome, iPhone Safari (iOS 13+), Windows और Mac सभी पर काम करता है',
+        ],
+      },
+    ],
+    faqHeading: 'अक्सर पूछे जाने वाले सवाल (FAQ)',
+    faqs: [
+      {
+        question: 'क्या QuickTok पर वीडियो डाउनलोड करना बिल्कुल मुफ्त है?',
+        answer:
+          'हाँ, QuickTok एक मुफ्त वेब टूल है और इसके लिए कोई रजिस्ट्रेशन या ऐप डाउनलोड जरूरी नहीं है।',
+      },
+      {
+        question: 'क्या प्राइवेट टिकटॉक अकाउंट के वीडियो डाउनलोड हो सकते हैं?',
+        answer:
+          'नहीं। QuickTok प्राइवेसी और कॉपीराइट नियमों का सम्मान करता है और केवल पब्लिक वीडियो लिंक ही प्रोसेस करता है।',
+      },
+      {
+        question: 'Android फोन में डाउनलोड किया गया वीडियो कहाँ मिलता है?',
+        answer:
+          'डाउनलोड की गई MP4 वीडियो और MP3 फाइलें सीधे आपके फोन के Downloads फोल्डर और Gallery में सेव हो जाती हैं।',
+      },
+      {
+        question: 'iPhone में Safari से वीडियो कैसे सेव करें?',
+        answer:
+          'iOS 13+ पर Safari में Download या Save to Phone Gallery दबाकर Save Video चुनें, जिससे वीडियो Photos या Files में सेव हो जाएगा।',
+      },
+    ],
+    relatedHeading: 'अन्य भाषाएं और गाइड',
+    relatedLinks: [
+      { label: 'QuickTok Home (English)', href: '/' },
+      { label: 'العربية', href: '/ar/' },
+      { label: 'Bahasa Indonesia', href: '/id/' },
+      { label: 'Türkçe', href: '/tr/' },
     ],
     schemaType: 'WebPage',
   },

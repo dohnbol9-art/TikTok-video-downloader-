@@ -6,7 +6,7 @@
   "cleanUrls": true,
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|es/?$|pt/?$|fr/?$|de/?$|ar/?$|id/?$|tiktok-downloader-without-watermark$|tiktok-video-downloader-hd$|tiktok-to-mp3$|download-tiktok-videos-iphone$|download-tiktok-videos-android$|how-to-download-tiktok-videos$|tiktok-mp4-downloader$|sitemap\\.xml|robots\\.txt|favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png|icon-.*\\.png|site\\.webmanifest|googled91a354348873e1b\\.html|quicktok-tiktok-downloader-preview\\.jpg).*)",
+      "source": "/((?!api/|assets/|es/?$|pt/?$|fr/?$|de/?$|ar/?$|id/?$|ja/?$|tr/?$|vi/?$|hi/?$|tiktok-downloader-without-watermark$|tiktok-video-downloader-hd$|tiktok-video-downloader-no-watermark-hd$|tiktok-video-downloader-online$|batch-tiktok-downloader$|tiktok-to-mp3$|download-tiktok-videos-iphone$|download-tiktok-videos-android$|save-tiktok-videos-pc$|how-to-download-tiktok-videos$|tiktok-mp4-downloader$|sitemap\\.xml|robots\\.txt|a7f4c92e81b04d6f93e2a5c871d4b90e\\.txt|favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png|icon-.*\\.png|site\\.webmanifest|googled91a354348873e1b\\.html|quicktok-tiktok-downloader-preview\\.jpg).*)",
       "destination": "/index.html"
     }
   ]
