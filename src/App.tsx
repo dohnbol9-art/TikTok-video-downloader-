@@ -90,7 +90,7 @@ export default function App() {
 
   return (
     <ThemeProvider>
-      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b0d10] dark:text-white flex flex-col font-sans relative pb-16 sm:pb-20">
+      <div className="min-h-screen bg-white text-slate-900 dark:bg-[#0b0d10] dark:text-white flex flex-col font-sans relative pb-16 sm:pb-20">
         
         {/* Desktop Skyscraper Banners (160x300) - Only visible on wide viewports (2xl: >= 1536px) */}
         <aside

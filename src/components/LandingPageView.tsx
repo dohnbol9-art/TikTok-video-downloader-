@@ -39,7 +39,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
   return (
     <div
       dir={page.dir}
-      className="min-h-screen bg-slate-50 text-slate-900 dark:bg-[#0b0d10] dark:text-white flex flex-col font-sans"
+      className="min-h-screen bg-white text-slate-900 dark:bg-[#0b0d10] dark:text-white flex flex-col font-sans"
     >
       {/* Matching QuickTok Top Bar */}
       <header className="sticky top-0 z-50 w-full glass">

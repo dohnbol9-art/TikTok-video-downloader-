@@ -330,7 +330,7 @@ export const Downloader: React.FC<DownloaderProps> = ({ onSuccessDownload }) => 
                 onKeyDown={(e) => e.key === 'Enter' && validateAndProcess(url)}
                 placeholder="https://www.tiktok.com/@user/video/..."
                 disabled={status === 'VALIDATING' || status === 'PROCESSING'}
-                className="w-full rounded-lg border-2 border-slate-100 bg-slate-50/50 px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 dark:border-[#252a33] dark:bg-[#0b0d10] dark:text-white dark:focus:border-rose-500"
+                className="w-full rounded-lg border-2 border-slate-200 bg-white px-3 py-2 text-xs sm:text-sm font-medium text-slate-900 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 dark:border-[#252a33] dark:bg-[#0b0d10] dark:text-white dark:focus:border-rose-500 dark:focus:bg-[#0b0d10] dark:focus:text-white"
               />
               <div className="absolute right-1.5 top-1/2 flex -translate-y-1/2 items-center gap-1">
                 {url && (
@@ -352,7 +352,7 @@ export const Downloader: React.FC<DownloaderProps> = ({ onSuccessDownload }) => 
                 placeholder="https://www.tiktok.com/@user/video/123...&#10;https://vm.tiktok.com/XYZ..."
                 rows={3}
                 disabled={isProcessingBatch}
-                className="w-full rounded-lg border-2 border-slate-100 bg-slate-50/50 px-3 py-2 text-[11px] sm:text-xs font-medium text-slate-900 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 dark:border-[#252a33] dark:bg-[#0b0d10] dark:text-white dark:focus:border-rose-500"
+                className="w-full rounded-lg border-2 border-slate-200 bg-white px-3 py-2 text-[11px] sm:text-xs font-medium text-slate-900 focus:border-rose-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-rose-500/5 dark:border-[#252a33] dark:bg-[#0b0d10] dark:text-white dark:focus:border-rose-500 dark:focus:bg-[#0b0d10] dark:focus:text-white"
               />
               <div className="mt-1 flex justify-end gap-2">
                 <button onClick={handleClear} className="text-[9px] sm:text-[10px] font-bold text-slate-500 hover:text-rose-500">Clear All</button>
