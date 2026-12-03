@@ -322,13 +322,34 @@
             root.style.colorScheme = 'dark';
           } else {
             root.classList.remove('dark');
-            root.style.colorScheme = 'light';
           }
         } catch (e) {}
       })();
     </script>
+
+    <style>
+      .skip-link {
+        position: absolute;
+        top: -9999px;
+        left: 16px;
+        background: #e11d48;
+        color: #ffffff;
+        padding: 8px 16px;
+        font-weight: 700;
+        font-size: 13px;
+        border-radius: 8px;
+        z-index: 99999;
+        text-decoration: none;
+      }
+      .skip-link:focus {
+        top: 16px;
+      }
+    </style>
   </head>
   <body class="bg-white text-slate-900 antialiased selection:bg-rose-500/20 selection:text-rose-600 dark:bg-[#0b0d10] dark:text-white">
+    <!-- Accessible Skip to Content Link for Keyboard and Screen Reader Users -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NH4CGP5D"
     height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -336,65 +357,179 @@
 
     <!-- Semantic HTML Crawler Fallback (Replaced automatically when React mounts) -->
     <div id="root">
-      <main style="max-width: 900px; margin: 0 auto; padding: 24px 16px; font-family: system-ui, -apple-system, sans-serif;">
-        <header style="text-align: center; padding-bottom: 24px;">
-          <h1 style="font-size: 28px; font-weight: 800; margin-bottom: 8px;">TikTok Video Downloader Without Watermark</h1>
-          <p style="font-size: 16px; color: #475569; max-width: 700px; margin: 0 auto;">
-            Download TikTok videos in Full HD 1080p MP4 or HQ MP3 audio fast, free, and without watermark on Android, iPhone, PC, and Mac with QuickTok.
-          </p>
-        </header>
-        <section aria-label="How QuickTok Works" style="margin-bottom: 24px;">
-          <h2 style="font-size: 20px; font-weight: 700;">How to Download TikTok Videos Without Watermark</h2>
-          <ol>
-            <li>Copy a supported TikTok URL (tiktok.com, vm.tiktok.com, or vt.tiktok.com).</li>
-            <li>Paste the TikTok link into the QuickTok downloader and click Download Now.</li>
-            <li>Choose 1080p HD MP4 (No Watermark) or Original Audio MP3 to save directly to your device.</li>
+      <header style="max-width: 900px; margin: 0 auto; padding: 24px 16px 16px; text-align: center; font-family: system-ui, -apple-system, sans-serif;">
+        <h1 style="font-size: 28px; font-weight: 800; color: #0f172a; margin-bottom: 12px; line-height: 1.25;">TikTok Video Downloader Without Watermark</h1>
+        <p style="font-size: 16px; color: #334155; line-height: 1.6; max-width: 760px; margin: 0 auto 16px;">
+          QuickTok is a fast, free, and privacy-focused online TikTok video downloader engineered to save publicly accessible TikTok videos in crystal-clear Full HD 1080p MP4 or high-fidelity MP3 audio without watermarks, floating logos, or creator username overlays. Operating entirely within your web browser on Android, iPhone, iPad, Windows PC, macOS, and Linux, QuickTok requires zero software installation, browser extensions, or account registration.
+        </p>
+        <dl style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; max-width: 760px; margin: 0 auto 20px; text-align: left; background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #e2e8f0; font-size: 13px;">
+          <div><dt style="font-weight: 700; color: #475569;">Available Formats</dt><dd style="margin: 0; color: #0f172a; font-weight: 600;">Full HD 1080p MP4, 720p Clean MP4, 320kbps MP3 Audio, HD Photo JPGs</dd></div>
+          <div><dt style="font-weight: 700; color: #475569;">Watermark Status</dt><dd style="margin: 0; color: #0f172a; font-weight: 600;">100% Clean Upstream Stream (Zero blur or artificial crop)</dd></div>
+          <div><dt style="font-weight: 700; color: #475569;">Supported Devices</dt><dd style="margin: 0; color: #0f172a; font-weight: 600;">iPhone (iOS Safari), Android (Chrome, Samsung), Windows PC, Mac, Linux</dd></div>
+          <div><dt style="font-weight: 700; color: #475569;">Cost &amp; Limits</dt><dd style="margin: 0; color: #0f172a; font-weight: 600;">100% Free Forever, Unlimited Downloads, No Login or Signup</dd></div>
+        </dl>
+        <p><a href="/#downloader" style="display: inline-block; background: #e11d48; color: #ffffff; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 15px;">Open QuickTok Downloader</a></p>
+      </header>
+
+      <main id="main-content" style="max-width: 900px; margin: 0 auto; padding: 0 16px 24px; font-family: system-ui, -apple-system, sans-serif; color: #1e293b; line-height: 1.65;">
+        <section aria-labelledby="how-to-download-heading" style="margin-bottom: 32px;">
+          <h2 id="how-to-download-heading" style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">How to Download TikTok Videos Online in 3 Simple Steps</h2>
+          <p style="margin-bottom: 16px; color: #334155;">QuickTok provides a streamlined three-step workflow designed to save public TikTok clips without watermarks in seconds. Follow these simple instructions on any mobile phone, tablet, or desktop computer:</p>
+          <ol style="padding-left: 20px; display: flex; flex-direction: column; gap: 14px;">
+            <li>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">Step 1: Copy the Public TikTok Video Link</h3>
+              <p style="margin: 0; color: #334155;">Launch the TikTok mobile app or open tiktok.com in your browser. Navigate to the publicly accessible video or carousel slideshow you wish to download. Tap the Share button (the arrow icon) and select Copy Link. QuickTok accepts all official URL patterns, including standard video links (tiktok.com/@username/video/1234567890), mobile short links (vm.tiktok.com or vt.tiktok.com), and photo mode posts.</p>
+            </li>
+            <li>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">Step 2: Paste the URL into QuickTok Downloader</h3>
+              <p style="margin: 0; color: #334155;">Navigate to the QuickTok search input at the top of this page. Paste your copied link into the input field using Ctrl+V or the one-tap Paste button. Click the Download Now button. QuickTok instantly contacts the upstream media CDN to analyze available resolutions and formats without storing user data.</p>
+            </li>
+            <li>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">Step 3: Save 1080p HD MP4 Video or HQ MP3 Audio</h3>
+              <p style="margin: 0; color: #334155;">Inspect the processed media card showing video thumbnail, duration, and creator handle. Choose your preferred media format: select 1080p HD (No Watermark) for crystal-clear offline video viewing, Standard Quality for faster downloads, or Original Audio (HQ) to save the extracted MP3 audio track directly to your device gallery or downloads folder.</p>
+            </li>
           </ol>
         </section>
-        <section aria-label="Key Features">
-          <h2 style="font-size: 20px; font-weight: 700;">Why Choose QuickTok TikTok Video Downloader</h2>
-          <ul>
-            <li>Download TikTok videos without watermark in Full HD 1080p MP4</li>
-            <li>Extract and save original TikTok audio tracks in MP3 format</li>
-            <li>Works directly in mobile and desktop browsers (Android, iOS Safari, Windows, macOS)</li>
-            <li>Batch mode support for processing multiple TikTok links</li>
-            <li>Privacy-focused: QuickTok never stores your videos or user data on servers</li>
-          </ul>
+
+        <section aria-labelledby="devices-heading" style="margin-bottom: 32px;">
+          <h2 id="devices-heading" style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">How to Download TikTok Videos on Any Device</h2>
+          <p style="margin-bottom: 16px; color: #334155;">QuickTok is built on modern web standards (HTML5 and Progressive Web Architecture), ensuring flawless compatibility across all major operating systems and web browsers with zero app installation:</p>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Download TikTok Videos on iPhone and iPad (iOS 13+)</h3>
+              <p style="margin: 0; color: #334155;">On iOS devices running Safari, copy the TikTok link and paste it into QuickTok. When you tap Download, Safari displays a native prompt asking if you want to download the file. Tap Download to save it into Safari Downloads (Files app). To transfer the video directly to your Photos Camera Roll, tap the Safari Downloads icon, open the video, tap Share, and select &quot;Save Video&quot;. Alternatively, use our built-in &quot;Save to Phone Gallery&quot; button to launch the iOS native share sheet directly.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Download TikTok Videos on Android Devices (Chrome &amp; Samsung Internet)</h3>
+              <p style="margin: 0; color: #334155;">On Android smartphones and tablets (Samsung Galaxy, Google Pixel, Xiaomi, OnePlus, Motorola), open Chrome, Samsung Internet, or Firefox. Paste the URL into QuickTok and tap Download. The unwatermarked MP4 file downloads straight into your device Downloads directory and automatically indexes in Google Photos and your phone Gallery app for instant offline access.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Download TikTok Videos on Windows PC, Mac, and Chromebook</h3>
+              <p style="margin: 0; color: #334155;">On desktop computers running Windows 11/10, macOS, Linux, or ChromeOS, use any desktop browser (Google Chrome, Apple Safari, Microsoft Edge, Mozilla Firefox, or Brave). Copy the TikTok link directly from your address bar, paste it into QuickTok, and save high-bitrate MP4 files directly to your hard drive with high-speed multi-threaded delivery.</p>
+            </div>
+          </div>
         </section>
-        <nav aria-label="QuickTok Guides and Languages" style="margin-top: 24px;">
-          <h2 style="font-size: 18px; font-weight: 700;">Guides &amp; International Versions</h2>
-          <p>
-            <a href="/tiktok-downloader-without-watermark">TikTok Downloader Without Watermark</a> ·
-            <a href="/tiktok-video-downloader-hd">TikTok Video Downloader HD</a> ·
-            <a href="/tiktok-video-downloader-no-watermark-hd">TikTok Video Downloader No Watermark HD</a> ·
-            <a href="/tiktok-video-downloader-4k">TikTok Video Downloader 4K &amp; HD</a> ·
-            <a href="/tiktok-video-downloader-online">TikTok Video Downloader Online</a> ·
-            <a href="/tiktok-downloader-apk-alternative">TikTok Downloader APK Alternative</a> ·
-            <a href="/tiktok-video-downloader-with-username">TikTok Downloader With Username</a> ·
-            <a href="/batch-tiktok-downloader">Batch TikTok Downloader</a> ·
-            <a href="/tiktok-to-mp3">TikTok to MP3 Converter</a> ·
-            <a href="/tiktok-mp4-downloader">TikTok MP4 Downloader</a> ·
-            <a href="/download-tiktok-videos-iphone">Download TikTok Videos on iPhone</a> ·
-            <a href="/download-tiktok-videos-android">Download TikTok Videos on Android</a> ·
-            <a href="/save-tiktok-videos-pc">Save TikTok Videos on PC &amp; Mac</a> ·
-            <a href="/how-to-download-tiktok-videos">How to Download TikTok Videos</a>
-          </p>
-          <p>
-            <a href="/es/">Español</a> ·
-            <a href="/pt/">Português</a> ·
-            <a href="/fr/">Français</a> ·
-            <a href="/de/">Deutsch</a> ·
-            <a href="/ar/">العربية</a> ·
-            <a href="/id/">Bahasa Indonesia</a> ·
-            <a href="/ja/">日本語</a> ·
-            <a href="/tr/">Türkçe</a> ·
-            <a href="/vi/">Tiếng Việt</a> ·
-            <a href="/hi/">हिन्दी</a> ·
-            <a href="/ko/">한국어</a> ·
-            <a href="/ru/">Русский</a>
-          </p>
+
+        <section aria-labelledby="features-heading" style="margin-bottom: 32px;">
+          <h2 id="features-heading" style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Why Choose QuickTok TikTok Video Downloader</h2>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Watermark-Free Full HD 1080p Video MP4 Downloads</h3>
+              <p style="margin: 0; color: #334155;">When you save a clip directly through the native TikTok app, a moving logo and creator username overlay bounce across all four corners of the frame. QuickTok accesses the clean upstream MP4 video stream directly from content distribution networks. Your saved video contains zero artificial watermarks, zero blurred areas, and zero crop distortion.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Original TikTok to MP3 Audio Track Converter</h3>
+              <p style="margin: 0; color: #334155;">Heard a viral background soundtrack, remix, voiceover, or educational soundbite? QuickTok isolates and extracts the audio stream from the video post, enabling one-tap downloads of studio-grade 320kbps MP3 audio files perfect for custom ringtones, audio sampling, and personal playlists.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Batch TikTok Downloader Support</h3>
+              <p style="margin: 0; color: #334155;">Need to archive multiple tutorial videos or study references? QuickTok features an integrated Batch Mode queue allowing creators and researchers to queue multiple TikTok URLs simultaneously for fast, sequential processing without reloading the page.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">TikTok Photo Mode and Carousel Slideshow Extraction</h3>
+              <p style="margin: 0; color: #334155;">TikTok photo carousels and slideshow posts are fully supported. QuickTok extracts individual high-definition JPG slide images alongside the background music soundtrack so you never lose any frame from multi-photo posts.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="troubleshooting-heading" style="margin-bottom: 32px;">
+          <h2 id="troubleshooting-heading" style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Common Download Issues and Solutions</h2>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Private and Restricted Account Videos</h3>
+              <p style="margin: 0; color: #334155;">QuickTok strictly adheres to privacy boundaries and copyright controls. Videos from private accounts, friends-only posts, or accounts with geographical distribution restrictions cannot be retrieved by public extraction tools. Verify that the video is publicly playable in an incognito browser window.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Invalid or Malformed TikTok Links</h3>
+              <p style="margin: 0; color: #334155;">Ensure that your copied URL points directly to an individual video (e.g., tiktok.com/@username/video/123... or vm.tiktok.com/XYZ...). General user profile pages, hashtag search results, sound pages, or live streams do not contain single video streams and will return an error.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="privacy-heading" style="margin-bottom: 32px;">
+          <h2 id="privacy-heading" style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Privacy, Copyright, and Responsible Use</h2>
+          <div style="display: flex; flex-direction: column; gap: 16px;">
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Zero Server Storage Policy</h3>
+              <p style="margin: 0; color: #334155;">QuickTok does not host, store, or archive downloaded videos or audio files on its servers. All media data is streamed in real time directly from public CDNs to your local browser. Once your download finishes, no digital footprint remains on our infrastructure.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 17px; font-weight: 700; color: #0f172a; margin: 0 0 6px;">Copyright Protection and Permitted Content</h3>
+              <p style="margin: 0; color: #334155;">QuickTok is intended strictly for personal archiving, educational reference, and content you own or have permission from the copyright owner to download. Do not redistribute, re-upload, or monetize content without proper licensing from the original creator.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="faq-heading" style="margin-bottom: 32px;">
+          <h2 id="faq-heading" style="font-size: 22px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">Frequently Asked Questions (FAQ)</h2>
+          <div style="display: flex; flex-direction: column; gap: 14px;">
+            <div>
+              <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">Is QuickTok free to use?</h3>
+              <p style="margin: 0; color: #334155;">Yes, QuickTok is 100% free with no hidden fees, subscriptions, or download caps. You can download as many public videos as you need.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">Do I need to install an APK, app, or browser extension?</h3>
+              <p style="margin: 0; color: #334155;">No. QuickTok runs entirely in modern web browsers (Chrome, Safari, Edge, Firefox). You do not need to install software or APK files on your phone or PC.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">How do I convert TikTok to MP3 audio?</h3>
+              <p style="margin: 0; color: #334155;">Paste the TikTok video link into QuickTok and click Download. When the formats appear, click Original Audio (HQ) to save the extracted 320kbps MP3 audio file.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">Can I download TikTok slideshows and photo posts?</h3>
+              <p style="margin: 0; color: #334155;">Yes. QuickTok automatically detects photo mode posts and extracts every high-resolution slide as a clean JPG image along with the background sound.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 16px; font-weight: 700; color: #0f172a; margin: 0 0 4px;">Does QuickTok crop or reduce video quality?</h3>
+              <p style="margin: 0; color: #334155;">No. QuickTok does not crop, blur, or re-encode media. It delivers the highest-resolution stream provided by the source, up to Full HD 1080p.</p>
+            </div>
+          </div>
+        </section>
+
+        <nav aria-labelledby="guides-nav-heading" style="margin-top: 32px; border-top: 1px solid #e2e8f0; padding-top: 24px;">
+          <h2 id="guides-nav-heading" style="font-size: 20px; font-weight: 700; color: #0f172a; margin-bottom: 12px;">QuickTok Guides &amp; International Versions</h2>
+          <div style="margin-bottom: 16px;">
+            <h3 style="font-size: 15px; font-weight: 700; color: #334155; margin-bottom: 8px;">English Video &amp; Audio Downloader Guides:</h3>
+            <p style="line-height: 1.8; font-size: 13px;">
+              <a href="/tiktok-downloader-without-watermark" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok Downloader Without Watermark</a> ·
+              <a href="/tiktok-video-downloader-hd" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok Video Downloader HD</a> ·
+              <a href="/tiktok-video-downloader-no-watermark-hd" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok Video Downloader No Watermark HD</a> ·
+              <a href="/tiktok-video-downloader-4k" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok Video Downloader 4K &amp; HD</a> ·
+              <a href="/tiktok-video-downloader-online" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok Video Downloader Online</a> ·
+              <a href="/tiktok-downloader-apk-alternative" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok Downloader APK Alternative</a> ·
+              <a href="/tiktok-video-downloader-with-username" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok Downloader With Username</a> ·
+              <a href="/batch-tiktok-downloader" style="color: #e11d48; text-decoration: none; font-weight: 600;">Batch TikTok Downloader</a> ·
+              <a href="/tiktok-to-mp3" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok to MP3 Converter</a> ·
+              <a href="/tiktok-mp4-downloader" style="color: #e11d48; text-decoration: none; font-weight: 600;">TikTok MP4 Downloader</a> ·
+              <a href="/download-tiktok-videos-iphone" style="color: #e11d48; text-decoration: none; font-weight: 600;">Download TikTok Videos on iPhone</a> ·
+              <a href="/download-tiktok-videos-android" style="color: #e11d48; text-decoration: none; font-weight: 600;">Download TikTok Videos on Android</a> ·
+              <a href="/save-tiktok-videos-pc" style="color: #e11d48; text-decoration: none; font-weight: 600;">Save TikTok Videos on PC &amp; Mac</a> ·
+              <a href="/how-to-download-tiktok-videos" style="color: #e11d48; text-decoration: none; font-weight: 600;">How to Download TikTok Videos</a>
+            </p>
+          </div>
+          <div>
+            <h3 style="font-size: 15px; font-weight: 700; color: #334155; margin-bottom: 8px;">International Language Editions:</h3>
+            <p style="line-height: 1.8; font-size: 13px;">
+              <a href="/es/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Español</a> ·
+              <a href="/pt/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Português</a> ·
+              <a href="/fr/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Français</a> ·
+              <a href="/de/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Deutsch</a> ·
+              <a href="/ar/" style="color: #e11d48; text-decoration: none; font-weight: 600;">العربية</a> ·
+              <a href="/id/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Bahasa Indonesia</a> ·
+              <a href="/ja/" style="color: #e11d48; text-decoration: none; font-weight: 600;">日本語</a> ·
+              <a href="/tr/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Türkçe</a> ·
+              <a href="/vi/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Tiếng Việt</a> ·
+              <a href="/hi/" style="color: #e11d48; text-decoration: none; font-weight: 600;">हिन्दी</a> ·
+              <a href="/ko/" style="color: #e11d48; text-decoration: none; font-weight: 600;">한국어</a> ·
+              <a href="/ru/" style="color: #e11d48; text-decoration: none; font-weight: 600;">Русский</a>
+            </p>
+          </div>
         </nav>
       </main>
+
+      <footer style="max-width: 900px; margin: 0 auto; padding: 24px 16px; text-align: center; font-size: 12px; color: #475569; border-top: 1px solid #e2e8f0; font-family: system-ui, -apple-system, sans-serif;">
+        <p style="margin: 0;">&copy; 2026 QuickTok. QuickTok is an independent web utility and is not affiliated, endorsed, or partnered with TikTok Inc. or ByteDance Ltd. All trademarks, service marks, and logos belong to their respective owners. Please download only public content you have permission to use.</p>
+      </footer>
     </div>
 
     <script type="module" src="/src/main.tsx"></script>

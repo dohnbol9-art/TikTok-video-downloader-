@@ -61,6 +61,14 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
       dir={page.dir}
       className="min-h-screen bg-white text-slate-900 dark:bg-[#0b0d10] dark:text-white flex flex-col font-sans"
     >
+      {/* Accessible Skip Link */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-rose-600 focus:px-4 focus:py-2.5 focus:text-xs focus:font-bold focus:text-white focus:shadow-xl focus:ring-2 focus:ring-white focus:outline-none"
+      >
+        Skip to main content
+      </a>
+
       {/* Matching QuickTok Top Bar */}
       <header className="sticky top-0 z-50 w-full glass">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -98,7 +106,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         {/* Breadcrumb + Hero */}
         <section className="mx-auto max-w-4xl px-4 pt-6 pb-6 sm:px-6 sm:pt-8">
           <nav

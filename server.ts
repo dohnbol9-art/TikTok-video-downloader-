@@ -19,7 +19,7 @@ app.get('/robots.txt', (req, res) => {
   const filePath = fs.existsSync(distFile) ? distFile : publicFile;
   res.sendFile(filePath, (err) => {
     if (err) {
-      res.status(200).send(`User-agent: *\nAllow: /\n\nSitemap: https://www.quicktok.online/sitemap.xml\n`);
+      res.status(200).send(`User-agent: *\nDisallow: /api/\nAllow: /\n\nSitemap: https://www.quicktok.online/sitemap.xml\n`);
     }
   });
 });

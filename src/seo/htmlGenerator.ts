@@ -171,7 +171,7 @@ function buildStaticRootFallback(page: LandingPageData): string {
     ),
   ].join(' · ');
 
-  return `<main style="max-width: 900px; margin: 0 auto; padding: 24px 16px; font-family: system-ui, -apple-system, sans-serif;">
+  return `<main id="main-content" style="max-width: 900px; margin: 0 auto; padding: 24px 16px; font-family: system-ui, -apple-system, sans-serif;">
       <nav aria-label="${escapeHtml(ui.breadcrumbLabel)}"><a href="/" hreflang="en">${escapeHtml(page.homeLabel)}</a> / <span>${escapeHtml(page.h1)}</span></nav>
       <header style="padding: 16px 0 24px;">
         <h1>${escapeHtml(page.h1)}</h1>
@@ -288,7 +288,7 @@ export function renderLandingPageHtml(baseHtml: string, page: LandingPageData): 
 
   // 8. Replace <div id="root">...</div> fallback content cleanly (matches both Vite dev and production dist/ builds)
   html = html.replace(
-    /<div\s+id="root">[\s\S]*?<\/main>\s*<\/div>\s*(?=<script\s+type="module"|<\/body>)/i,
+    /<div\s+id="root">[\s\S]*?<\/div>\s*(?=<script\s+type="module"|<\/body>)/i,
     `<div id="root">\n      ${buildStaticRootFallback(page)}\n    </div>\n\n    `
   );
 

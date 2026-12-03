@@ -89,7 +89,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           </div>
         </div>
 
-        <div className="mt-6 border-t border-slate-100 pt-6 text-center text-xs text-slate-400 dark:border-slate-800 dark:text-slate-500">
+        <div className="mt-6 border-t border-slate-100 pt-6 text-center text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
           <p>
             &copy; {new Date().getFullYear()} QuickTok. QuickTok is an independent web utility and is not affiliated, endorsed, or partnered with TikTok Inc. or ByteDance Ltd.
           </p>
