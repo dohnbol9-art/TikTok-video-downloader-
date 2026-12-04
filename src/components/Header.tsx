@@ -24,46 +24,54 @@ export const Header: React.FC<HeaderProps> = ({ onOpenHistory, historyCount }) =
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
         
         {/* Zone 1: Single text element wordmark with custom emblem */}
-        <a href="/" className="group flex items-center gap-2">
-          <img
-            src="/icon-192x192.png"
-            alt="QuickTok logo"
-            width={32}
-            height={32}
-            className="h-8 w-8 rounded-lg object-cover shadow-sm transition-transform group-hover:scale-105"
-          />
+        <a href="/" aria-label="QuickTok homepage" className="group flex items-center gap-2">
+          <picture>
+            <source srcSet="/icon-32x32.webp 1x, /icon-64x64.webp 2x" type="image/webp" />
+            <img
+              src="/icon-64x64.png"
+              alt="QuickTok logo"
+              width={32}
+              height={32}
+              className="h-8 w-8 rounded-lg object-cover shadow-sm transition-transform group-hover:scale-105"
+            />
+          </picture>
           <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
             Quick<span className="text-rose-500">Tok</span>
           </span>
         </a>
 
         {/* Zone 2: 4-6 clean text navigation links */}
-        <nav className="hidden items-center gap-6 md:flex">
+        <nav className="hidden items-center gap-6 md:flex" aria-label="Main Navigation">
           <button
+            type="button"
             onClick={() => scrollTo('downloader')}
             className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             Downloader
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('how-it-works')}
             className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             How It Works
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('features')}
             className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             Features
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('faq')}
             className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             FAQ
           </button>
           <button
+            type="button"
             onClick={() => scrollTo('about')}
             className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
@@ -75,14 +83,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenHistory, historyCount }) =
         <div className="flex items-center gap-1.5">
           {/* History Button */}
           <button
+            type="button"
             onClick={onOpenHistory}
             title="Download History"
             aria-label="View local download history"
-            className="relative flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-[#252a33] dark:text-[#b8bec9] dark:hover:bg-[#15181d] dark:hover:text-white"
+            className="relative flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-[#252a33] dark:text-[#b8bec9] dark:hover:bg-[#15181d] dark:hover:text-white"
           >
             <History className="h-4 w-4" />
             {historyCount > 0 && (
-              <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-rose-500 text-[9px] font-bold text-white">
+              <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-bold text-white">
                 {historyCount > 9 ? '9+' : historyCount}
               </span>
             )}
@@ -90,18 +99,20 @@ export const Header: React.FC<HeaderProps> = ({ onOpenHistory, historyCount }) =
 
           {/* Theme Toggle */}
           <button
+            type="button"
             onClick={toggleTheme}
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-all hover:bg-slate-100 dark:border-[#252a33] dark:text-[#b8bec9] dark:hover:bg-[#15181d]"
+            className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-all hover:bg-slate-100 dark:border-[#252a33] dark:text-[#b8bec9] dark:hover:bg-[#15181d]"
           >
             {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
 
           {/* Mobile Menu Trigger */}
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(prev => !prev)}
             aria-label="Toggle navigation menu"
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden dark:border-[#252a33] dark:text-[#b8bec9]"
+            className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-slate-200 text-slate-700 md:hidden dark:border-[#252a33] dark:text-[#b8bec9]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -113,32 +124,37 @@ export const Header: React.FC<HeaderProps> = ({ onOpenHistory, historyCount }) =
         <div className="border-b border-slate-200 bg-white px-4 py-4 md:hidden dark:border-[#252a33] dark:bg-[#0b0d10]">
           <div className="flex flex-col space-y-3">
             <button
+              type="button"
               onClick={() => scrollTo('downloader')}
-              className="text-left text-sm font-medium text-slate-700 dark:text-white"
+              className="text-left text-sm font-medium text-slate-700 dark:text-white py-2"
             >
               Downloader
             </button>
             <button
+              type="button"
               onClick={() => scrollTo('how-it-works')}
-              className="text-left text-sm font-medium text-slate-700 dark:text-white"
+              className="text-left text-sm font-medium text-slate-700 dark:text-white py-2"
             >
               How It Works
             </button>
             <button
+              type="button"
               onClick={() => scrollTo('features')}
-              className="text-left text-sm font-medium text-slate-700 dark:text-white"
+              className="text-left text-sm font-medium text-slate-700 dark:text-white py-2"
             >
               Features
             </button>
             <button
+              type="button"
               onClick={() => scrollTo('faq')}
-              className="text-left text-sm font-medium text-slate-700 dark:text-white"
+              className="text-left text-sm font-medium text-slate-700 dark:text-white py-2"
             >
               FAQ
             </button>
             <button
+              type="button"
               onClick={() => scrollTo('about')}
-              className="text-left text-sm font-medium text-slate-700 dark:text-white"
+              className="text-left text-sm font-medium text-slate-700 dark:text-white py-2"
             >
               About QuickTok
             </button>

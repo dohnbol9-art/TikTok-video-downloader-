@@ -3,11 +3,13 @@ import React from 'react';
 export interface Banner320x50AdProps {
   className?: string;
   showLabel?: boolean;
+  loading?: 'lazy' | 'eager';
 }
 
 export const Banner320x50Ad: React.FC<Banner320x50AdProps> = ({
   className = '',
   showLabel = true,
+  loading = 'lazy',
 }) => {
   const adHtml = `<!DOCTYPE html>
 <html>
@@ -48,7 +50,7 @@ export const Banner320x50Ad: React.FC<Banner320x50AdProps> = ({
       className={`mx-auto my-4 flex w-full max-w-full flex-col items-center justify-center overflow-hidden px-2 ${className}`}
     >
       {showLabel && (
-        <span className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8b93a1]">
+        <span className="mb-1 text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
           Advertisement
         </span>
       )}
@@ -64,6 +66,7 @@ export const Banner320x50Ad: React.FC<Banner320x50AdProps> = ({
           title="Advertisement 320x50"
           width={320}
           height={50}
+          loading={loading}
           style={{
             width: '320px',
             height: '50px',

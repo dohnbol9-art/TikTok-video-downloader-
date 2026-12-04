@@ -14,10 +14,6 @@ import { FaqSection } from './components/FaqSection';
 import { AboutSection } from './components/AboutSection';
 import { SeoContentSection } from './components/SeoContentSection';
 import { Footer } from './components/Footer';
-import { DownloadHistory } from './components/DownloadHistory';
-import { LegalModal } from './components/LegalModal';
-import { LandingPageView } from './components/LandingPageView';
-import { findLandingPageByPath } from './seo/landingPages';
 import {
   Banner728x90Ad,
   Banner320x50Ad,
@@ -33,9 +29,19 @@ import {
   clearDownloadHistory,
 } from './utils/history';
 
+// Dynamic component code splitting
+const DownloadHistory = React.lazy(() =>
+  import('./components/DownloadHistory').then((m) => ({ default: m.DownloadHistory }))
+);
+const LegalModal = React.lazy(() =>
+  import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
+);
+
 export default function App() {
-  const matchedLandingPage =
-    typeof window !== 'undefined' ? findLandingPageByPath(window.location.pathname) : undefined;
+  const isSubpage =
+    typeof window !== 'undefined' &&
+    window.location.pathname !== '/' &&
+    window.location.pathname !== '';
 
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -80,12 +86,11 @@ export default function App() {
     setHistory([]);
   };
 
-  if (matchedLandingPage) {
-    return (
-      <ThemeProvider>
-        <LandingPageView page={matchedLandingPage} />
-      </ThemeProvider>
-    );
+  if (isSubpage) {
+    if (typeof window !== 'undefined') {
+      window.location.replace('/');
+    }
+    return null;
   }
 
   return (
@@ -178,19 +183,27 @@ export default function App() {
         {/* 13. Mobile Floating Sticky Ad Bar (320x50, dismissible) */}
         <StickyBottomAd className="md:hidden" />
 
-        {/* Modals & Overlays */}
-        <DownloadHistory
-          isOpen={isHistoryOpen}
-          onClose={() => setIsHistoryOpen(false)}
-          history={history}
-          onDeleteItem={handleDeleteHistoryItem}
-          onClearAll={handleClearHistory}
-        />
+        {/* Modals & Overlays - Lazy loaded on user interaction */}
+        {isHistoryOpen && (
+          <React.Suspense fallback={null}>
+            <DownloadHistory
+              isOpen={isHistoryOpen}
+              onClose={() => setIsHistoryOpen(false)}
+              history={history}
+              onDeleteItem={handleDeleteHistoryItem}
+              onClearAll={handleClearHistory}
+            />
+          </React.Suspense>
+        )}
 
-        <LegalModal
-          type={legalModalType}
-          onClose={() => setLegalModalType(null)}
-        />
+        {legalModalType && (
+          <React.Suspense fallback={null}>
+            <LegalModal
+              type={legalModalType}
+              onClose={() => setLegalModalType(null)}
+            />
+          </React.Suspense>
+        )}
       </div>
     </ThemeProvider>
   );

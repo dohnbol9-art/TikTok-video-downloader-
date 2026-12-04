@@ -167,7 +167,7 @@ function buildStaticRootFallback(page: LandingPageData): string {
   const allLangsHtml = [
     `<a href="/" hreflang="en">English</a>`,
     ...INTL_LINKS.map(
-      (l) => `<a href="${escapeHtml(l.href)}" hreflang="${escapeHtml(l.href.replace(/\//g, ''))}">${escapeHtml(l.label)}</a>`
+      (l) => `<a href="${escapeHtml(l.href)}" hreflang="${escapeHtml(l.href.replace(/[/#]/g, ''))}">${escapeHtml(l.label)}</a>`
     ),
   ].join(' · ');
 

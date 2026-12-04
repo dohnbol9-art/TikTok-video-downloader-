@@ -43,7 +43,7 @@ export const NativeBannerAd: React.FC<NativeBannerAdProps> = ({
       className={`mx-auto my-8 w-full max-w-4xl px-4 ${className}`}
     >
       {showLabel && (
-        <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8b93a1]">
+        <div className="mb-2 flex items-center justify-between text-[10px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
           <span>Sponsored Recommendations</span>
           <span>Advertisement</span>
         </div>

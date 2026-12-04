@@ -20,7 +20,7 @@ export const StickyBottomAd: React.FC<StickyBottomAdProps> = ({
     >
       <div className="pointer-events-auto relative flex flex-col items-center max-w-full rounded-t-xl border border-b-0 border-slate-200/90 bg-white/95 px-2 pt-1 shadow-lg backdrop-blur-md dark:border-[#252a33] dark:bg-[#15181d]/95">
         <div className="flex items-center justify-between gap-3 w-full px-1">
-          <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8b93a1] select-none">
+          <span className="text-[9px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400 select-none">
             Advertisement
           </span>
           <button
@@ -28,14 +28,16 @@ export const StickyBottomAd: React.FC<StickyBottomAdProps> = ({
             onClick={() => setIsDismissed(true)}
             aria-label="Close Advertisement"
             title="Dismiss ad"
-            className="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 text-slate-600 hover:bg-slate-300 hover:text-slate-900 dark:bg-[#252a33] dark:text-[#b8bec9] dark:hover:bg-slate-700 transition-colors"
+            className="flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center p-2 rounded-full text-slate-600 hover:text-slate-900 dark:text-[#b8bec9] dark:hover:text-white transition-colors"
           >
-            <X className="h-2.5 w-2.5" />
+            <span className="flex h-4 w-4 items-center justify-center rounded-full bg-slate-200 dark:bg-[#252a33]">
+              <X className="h-2.5 w-2.5" />
+            </span>
           </button>
         </div>
 
         <div className="py-0.5">
-          <Banner320x50Ad showLabel={false} className="my-0 px-0" />
+          <Banner320x50Ad showLabel={false} className="my-0 px-0" loading="eager" />
         </div>
       </div>
     </aside>

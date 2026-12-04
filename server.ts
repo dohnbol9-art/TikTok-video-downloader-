@@ -50,24 +50,14 @@ app.get('/feed.xml', (req, res) => {
   });
 });
 
-// Explicit handlers with canonical 308 redirect normalization for all SEO landing pages
+// Explicit 308 permanent redirect for all subpages to the primary homepage
 for (const page of LANDING_PAGES) {
   const routes = page.slug.endsWith('/')
     ? [page.slug, page.slug.slice(0, -1)]
     : [page.slug, `${page.slug}/`];
 
-  app.get(routes, (req, res) => {
-    // Enforce canonical trailing-slash policy with permanent 308 redirect
-    if (req.path !== page.slug) {
-      return res.redirect(308, page.slug);
-    }
-    const filePath = path.join(distPath, page.outputPath);
-    res.setHeader('Content-Type', 'text/html; charset=utf-8');
-    res.sendFile(filePath, (err) => {
-      if (err) {
-        res.sendFile(path.join(distPath, 'index.html'));
-      }
-    });
+  app.get(routes, (_req, res) => {
+    return res.redirect(308, '/');
   });
 }
 

@@ -41,7 +41,9 @@ export class ErrorBoundary extends Component<Props, State> {
               Something unexpected happened while loading the page. Please refresh to continue.
             </p>
             <button
+              type="button"
               onClick={this.handleReload}
+              aria-label="Reload Page"
               className="mt-6 inline-flex items-center gap-2 rounded-xl bg-rose-600 px-6 py-2.5 text-sm font-bold text-white shadow-lg shadow-rose-600/30 hover:bg-rose-500 transition-all"
             >
               <RefreshCw className="h-4 w-4" />

@@ -122,7 +122,8 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Open original video"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-200 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                      aria-label={`Open original video: ${item.title || item.url}`}
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
@@ -130,7 +131,8 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
                       type="button"
                       onClick={() => onDeleteItem(item.id)}
                       title="Delete from history"
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-rose-100 hover:text-rose-600 dark:hover:bg-rose-950 dark:hover:text-rose-400"
+                      aria-label={`Delete ${item.title || 'video'} from download history`}
+                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-100 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-950 dark:hover:text-rose-400"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

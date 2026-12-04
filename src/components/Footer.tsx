@@ -1,5 +1,5 @@
 import React from 'react';
-import { ENGLISH_GUIDE_LINKS, INTL_LINKS } from '../seo/landingPages';
+import { ENGLISH_GUIDE_LINKS, INTL_LINKS } from '../seo/navigationLinks';
 
 interface FooterProps {
   onOpenLegal: (type: 'terms' | 'privacy') => void;
@@ -22,14 +22,17 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           {/* Brand mark */}
           <div className="flex flex-col items-center sm:items-start">
             <div className="flex items-center gap-2">
-              <img
-                src="/icon-192x192.png"
-                alt="QuickTok logo"
-                width={28}
-                height={28}
-                loading="lazy"
-                className="h-7 w-7 rounded-lg object-cover shadow-sm"
-              />
+              <picture>
+                <source srcSet="/icon-32x32.webp 1x, /icon-64x64.webp 2x" type="image/webp" />
+                <img
+                  src="/icon-64x64.png"
+                  alt="QuickTok logo"
+                  width={28}
+                  height={28}
+                  loading="lazy"
+                  className="h-7 w-7 rounded-lg object-cover shadow-sm"
+                />
+              </picture>
               <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
                 Quick<span className="text-rose-500">Tok</span>
               </span>
@@ -67,8 +70,8 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
         <div className="mt-6 border-t border-slate-100 pt-5 space-y-2.5 text-[11px] text-slate-500 dark:border-slate-800 dark:text-[#b8bec9]">
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-start">
             <span className="font-semibold text-slate-700 dark:text-slate-300">Guides:</span>
-            {ENGLISH_GUIDE_LINKS.map((link) => (
-              <a key={link.href} href={link.href} className="hover:text-rose-500">
+            {ENGLISH_GUIDE_LINKS.map((link, idx) => (
+              <a key={`${link.label}-${idx}`} href={link.href} className="hover:text-rose-500">
                 {link.label}
               </a>
             ))}
@@ -76,11 +79,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-start">
             <span className="font-semibold text-slate-700 dark:text-slate-300">Languages:</span>
             <a href="/" hrefLang="en" className="hover:text-rose-500">English</a>
-            {INTL_LINKS.map((link) => (
+            {INTL_LINKS.map((link, idx) => (
               <a
-                key={link.href}
+                key={`${link.label}-${idx}`}
                 href={link.href}
-                hrefLang={link.href.replace(/\//g, '')}
+                hrefLang={link.href.replace(/[/#]/g, '')}
                 className="hover:text-rose-500"
               >
                 {link.label}

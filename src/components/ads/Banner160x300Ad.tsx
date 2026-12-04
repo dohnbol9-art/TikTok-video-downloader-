@@ -48,7 +48,7 @@ export const Banner160x300Ad: React.FC<Banner160x300AdProps> = ({
       className={`flex flex-col items-center justify-center overflow-hidden ${className}`}
     >
       {showLabel && (
-        <span className="mb-1 text-[9px] font-semibold uppercase tracking-wider text-slate-400 dark:text-[#8b93a1]">
+        <span className="mb-1 text-[9px] font-semibold uppercase tracking-wider text-slate-600 dark:text-slate-400">
           Ad
         </span>
       )}
@@ -63,6 +63,7 @@ export const Banner160x300Ad: React.FC<Banner160x300AdProps> = ({
           title="Advertisement 160x300"
           width={160}
           height={300}
+          loading="lazy"
           style={{
             width: '160px',
             height: '300px',

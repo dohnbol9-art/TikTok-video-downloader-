@@ -417,11 +417,13 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
               <button
                 type="button"
                 onClick={() => setShowPhoneGuide((prev) => !prev)}
-                className="flex items-center gap-0.5 text-[9px] font-bold text-rose-500 hover:text-rose-600"
+                aria-label="Toggle phone gallery save guide"
+                aria-expanded={showPhoneGuide}
+                className="inline-flex min-h-[32px] items-center gap-1 text-[10px] sm:text-xs font-bold text-rose-500 hover:text-rose-600 px-1.5 py-0.5 rounded"
               >
-                <Smartphone className="h-2.5 w-2.5" />
+                <Smartphone className="h-3 w-3" />
                 <span>Gallery Guide</span>
-                <ChevronDown className={`h-2.5 w-2.5 transition-transform ${showPhoneGuide ? 'rotate-180' : ''}`} />
+                <ChevronDown className={`h-3 w-3 transition-transform ${showPhoneGuide ? 'rotate-180' : ''}`} />
               </button>
             </div>
 
@@ -508,6 +510,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                           type="button"
                           onClick={() => startDownload(format.id, format.downloadUrl, format.format.toLowerCase())}
                           disabled={isDownloading}
+                          aria-label={`Download ${format.quality} ${format.format}`}
                           className={`flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold shadow-xs transition-all ${
                             isHD
                               ? 'bg-rose-600 text-white hover:bg-rose-700 shadow-rose-500/25 ring-2 ring-rose-500/20'
@@ -554,6 +557,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                           type="button"
                           onClick={() => saveToPhoneGallery(primaryVideoFormat.downloadUrl)}
                           disabled={isSharing}
+                          aria-label="Save video directly to phone photos or gallery"
                           className="flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-rose-700 disabled:opacity-75"
                         >
                           {isSharing ? (
@@ -576,6 +580,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                             target="_blank"
                             rel="noopener noreferrer"
                             title="Direct stream link"
+                            aria-label="Open direct media stream in new window"
                             className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                           >
                             <ExternalLink className="h-3.5 w-3.5" />

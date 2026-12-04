@@ -73,9 +73,11 @@ export const FaqSection: React.FC = () => {
             <div key={faq.question} className="overflow-hidden">
               <button
                 type="button"
+                id={`faq-button-${idx}`}
                 onClick={() => setOpenIndex(isOpen ? null : idx)}
                 className="flex w-full items-center justify-between p-5 text-left transition-colors hover:bg-slate-50 sm:p-6 dark:hover:bg-[#101217]"
                 aria-expanded={isOpen}
+                aria-controls={`faq-answer-${idx}`}
               >
                 <span className="text-sm font-semibold text-slate-900 sm:text-base dark:text-white">
                   {faq.question}
@@ -88,12 +90,14 @@ export const FaqSection: React.FC = () => {
               </button>
 
               <div
+                id={`faq-answer-${idx}`}
+                role="region"
+                aria-labelledby={`faq-button-${idx}`}
                 className={
                   isOpen
                     ? 'px-5 pb-5 sm:px-6 sm:pb-6 text-sm leading-relaxed text-slate-600 dark:text-[#b8bec9]'
                     : 'hidden'
                 }
-                aria-hidden={!isOpen}
               >
                 {faq.answer}
               </div>

@@ -193,7 +193,7 @@ export const SeoContentSection: React.FC = () => {
         </div>
 
         {/* 2. Worldwide Multi-Language Regional Guide (High Traffic Intent) */}
-        <div className="rounded-2xl border border-rose-100 bg-gradient-to-br from-rose-50/50 to-amber-50/30 p-5 sm:p-7 dark:border-rose-900/30 dark:from-rose-950/20 dark:to-[#171a21] mb-12">
+        <div id="worldwide-guide" className="rounded-2xl border border-rose-100 bg-gradient-to-br from-rose-50/50 to-amber-50/30 p-5 sm:p-7 dark:border-rose-900/30 dark:from-rose-950/20 dark:to-[#171a21] mb-12">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-2.5">
               <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-rose-500 text-white shadow-sm">
@@ -216,9 +216,11 @@ export const SeoContentSection: React.FC = () => {
                 return (
                   <button
                     key={lang.code}
+                    type="button"
                     onClick={() => handleSelectLang(lang.code)}
                     role="tab"
                     aria-selected={isActive}
+                    aria-controls="language-guide-panel"
                     className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
                       isActive
                         ? 'bg-rose-600 text-white shadow-sm ring-2 ring-rose-500/20'
@@ -234,7 +236,7 @@ export const SeoContentSection: React.FC = () => {
           </div>
 
           {/* Active Localized Content Box */}
-          <div className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#12151a]">
+          <div id="language-guide-panel" role="tabpanel" aria-label="Selected Language Guide" className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#12151a]">
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">

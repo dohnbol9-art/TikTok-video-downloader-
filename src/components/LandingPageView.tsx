@@ -72,14 +72,17 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
       {/* Matching QuickTok Top Bar */}
       <header className="sticky top-0 z-50 w-full glass">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <a href="/" className="group flex items-center gap-2">
-            <img
-              src="/icon-192x192.png"
-              alt="QuickTok logo"
-              width={32}
-              height={32}
-              className="h-8 w-8 rounded-lg object-cover shadow-sm transition-transform group-hover:scale-105"
-            />
+          <a href="/" aria-label="QuickTok homepage" className="group flex items-center gap-2">
+            <picture>
+              <source srcSet="/icon-32x32.webp 1x, /icon-64x64.webp 2x" type="image/webp" />
+              <img
+                src="/icon-64x64.png"
+                alt="QuickTok logo"
+                width={32}
+                height={32}
+                className="h-8 w-8 rounded-lg object-cover shadow-sm transition-transform group-hover:scale-105"
+              />
+            </picture>
             <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
               Quick<span className="text-rose-500">Tok</span>
             </span>
@@ -356,9 +359,9 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
                   <BookOpen className="h-3.5 w-3.5 text-rose-500" />
                   {ui.guidesLabel}
                 </span>
-                {ENGLISH_GUIDE_LINKS.map((g) => (
+                {ENGLISH_GUIDE_LINKS.map((g, idx) => (
                   <a
-                    key={g.href}
+                    key={`${g.label}-${idx}`}
                     href={g.href}
                     hrefLang="en"
                     className={`rounded-md px-2 py-1 transition-colors ${
@@ -383,11 +386,11 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
                 >
                   English
                 </a>
-                {INTL_LINKS.map((l) => (
+                {INTL_LINKS.map((l, idx) => (
                   <a
-                    key={l.href}
+                    key={`${l.label}-${idx}`}
                     href={l.href}
-                    hrefLang={l.href.replace(/\//g, '')}
+                    hrefLang={l.href.replace(/[/#]/g, '')}
                     className={`rounded-md px-2 py-1 transition-colors ${
                       l.href === page.slug
                         ? 'bg-rose-600 font-semibold text-white'
