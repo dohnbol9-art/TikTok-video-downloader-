@@ -1,8 +1,21 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 export interface NativeBannerAdProps {
   className?: string;
   showLabel?: boolean;
+}
+
+function hasNativeCreativeContent(el: HTMLElement): boolean {
+  const creativeNodes = el.querySelectorAll('iframe, img, a, div, ins');
+  for (const node of creativeNodes) {
+    if (node instanceof HTMLElement) {
+      const rect = node.getBoundingClientRect();
+      if (rect.width > 10 && rect.height > 10) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 export const NativeBannerAd: React.FC<NativeBannerAdProps> = ({
@@ -10,32 +23,87 @@ export const NativeBannerAd: React.FC<NativeBannerAdProps> = ({
   showLabel = true,
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [status, setStatus] = useState<'loading' | 'filled' | 'unfilled'>('loading');
 
   useEffect(() => {
-    if (!containerRef.current) return;
+    const host = containerRef.current;
+    if (!host) return;
 
-    // Clear previous children on clean mount
-    containerRef.current.innerHTML = '';
+    let isDisposed = false;
+    let observer: MutationObserver | undefined;
+    let postLoadTimer: number | undefined;
 
-    // Create container element specified by Adsterra
+    host.innerHTML = '';
+
     const containerDiv = document.createElement('div');
     containerDiv.id = 'container-86fcd8badeced8e09f66201ce1a65115';
     containerDiv.style.width = '100%';
-    containerRef.current.appendChild(containerDiv);
+    host.appendChild(containerDiv);
 
-    // Create Adsterra async native banner script
+    const checkCreative = () => {
+      if (isDisposed) return false;
+      if (hasNativeCreativeContent(containerDiv)) {
+        observer?.disconnect();
+        if (postLoadTimer) window.clearTimeout(postLoadTimer);
+        window.clearTimeout(hardTimeout);
+        setStatus('filled');
+        return true;
+      }
+      return false;
+    };
+
+    if (typeof MutationObserver === 'function') {
+      observer = new MutationObserver(() => {
+        checkCreative();
+      });
+      observer.observe(containerDiv, { childList: true, subtree: true });
+    }
+
+    const hardTimeout = window.setTimeout(() => {
+      if (!isDisposed && !checkCreative()) {
+        observer?.disconnect();
+        setStatus('unfilled');
+      }
+    }, 8000);
+
     const script = document.createElement('script');
     script.async = true;
     script.setAttribute('data-cfasync', 'false');
     script.src = 'https://pl31716332.profitableratecpmnetwork.com/86fcd8badeced8e09f66201ce1a65115/invoke.js';
-    containerRef.current.appendChild(script);
+    script.onload = () => {
+      if (isDisposed) return;
+      postLoadTimer = window.setTimeout(() => {
+        if (!isDisposed && !checkCreative()) {
+          observer?.disconnect();
+          window.clearTimeout(hardTimeout);
+          setStatus('unfilled');
+        }
+      }, 3500);
+    };
+    script.onerror = () => {
+      if (isDisposed) return;
+      observer?.disconnect();
+      if (postLoadTimer) window.clearTimeout(postLoadTimer);
+      window.clearTimeout(hardTimeout);
+      setStatus('unfilled');
+    };
+
+    host.appendChild(script);
 
     return () => {
+      isDisposed = true;
+      observer?.disconnect();
+      if (postLoadTimer) window.clearTimeout(postLoadTimer);
+      window.clearTimeout(hardTimeout);
       if (containerRef.current) {
         containerRef.current.innerHTML = '';
       }
     };
   }, []);
+
+  if (status === 'unfilled') {
+    return null;
+  }
 
   return (
     <section

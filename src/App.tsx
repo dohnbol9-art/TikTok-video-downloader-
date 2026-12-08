@@ -20,6 +20,7 @@ import {
   Banner160x300Ad,
   NativeBannerAd,
   StickyBottomAd,
+  AdFillStatus,
 } from './components/ads';
 import { HistoryItem } from './types';
 import {
@@ -30,6 +31,7 @@ import {
 } from './utils/history';
 import { findLandingPageByPath, normalizePathname } from './seo/landingPages';
 import { CONSOLIDATED_REDIRECTS } from './seo/navigationLinks';
+import { useMediaQuery } from './hooks/useMediaQuery';
 
 // Dynamic component code splitting
 const DownloadHistory = React.lazy(() =>
@@ -52,6 +54,10 @@ export default function App() {
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [legalModalType, setLegalModalType] = useState<'terms' | 'privacy' | null>(null);
+  const isDesktop = useMediaQuery('(min-width: 768px)');
+  const isWideDesktop = useMediaQuery('(min-width: 1536px)');
+  const [leftSkyscraperStatus, setLeftSkyscraperStatus] = useState<AdFillStatus>('loading');
+  const [rightSkyscraperStatus, setRightSkyscraperStatus] = useState<AdFillStatus>('loading');
 
   // Initialize history on mount
   useEffect(() => {
@@ -127,24 +133,38 @@ export default function App() {
           Skip to main content
         </a>
         
-        {/* Desktop Skyscraper Banners (160x300) - Only visible on wide viewports (2xl: >= 1536px) */}
-        <aside
-          aria-label="Side Advertisement Left"
-          className="hidden 2xl:block fixed left-4 top-28 z-20 pointer-events-auto"
-        >
-          <div className="rounded-xl border border-slate-200/80 bg-white/95 p-1.5 shadow-sm backdrop-blur-sm dark:border-[#252a33] dark:bg-[#15181d]/95">
-            <Banner160x300Ad showLabel={true} />
-          </div>
-        </aside>
+        {/* Desktop Skyscraper Banners (160x300) - Only mounted & visible on wide viewports (2xl: >= 1536px) */}
+        {isWideDesktop && leftSkyscraperStatus !== 'unfilled' && (
+          <aside
+            aria-label="Side Advertisement Left"
+            className="hidden 2xl:block fixed left-4 top-28 z-20 pointer-events-auto"
+          >
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-1.5 shadow-sm backdrop-blur-sm dark:border-[#252a33] dark:bg-[#15181d]/95">
+              <Banner160x300Ad
+                showLabel={true}
+                loading="eager"
+                mountDelayMs={0}
+                onStatusChange={setLeftSkyscraperStatus}
+              />
+            </div>
+          </aside>
+        )}
 
-        <aside
-          aria-label="Side Advertisement Right"
-          className="hidden 2xl:block fixed right-4 top-28 z-20 pointer-events-auto"
-        >
-          <div className="rounded-xl border border-slate-200/80 bg-white/95 p-1.5 shadow-sm backdrop-blur-sm dark:border-[#252a33] dark:bg-[#15181d]/95">
-            <Banner160x300Ad showLabel={true} />
-          </div>
-        </aside>
+        {isWideDesktop && rightSkyscraperStatus !== 'unfilled' && (
+          <aside
+            aria-label="Side Advertisement Right"
+            className="hidden 2xl:block fixed right-4 top-28 z-20 pointer-events-auto"
+          >
+            <div className="rounded-xl border border-slate-200/80 bg-white/95 p-1.5 shadow-sm backdrop-blur-sm dark:border-[#252a33] dark:bg-[#15181d]/95">
+              <Banner160x300Ad
+                showLabel={true}
+                loading="eager"
+                mountDelayMs={350}
+                onStatusChange={setRightSkyscraperStatus}
+              />
+            </div>
+          </aside>
+        )}
 
         {/* 1. Header Navigation */}
         <Header
@@ -161,10 +181,11 @@ export default function App() {
 
           {/* 3. Primary Post-Download Ad (Highest visibility below the tool) */}
           <div className="my-6">
-            {/* Desktop / Tablet: 728x90 Leaderboard */}
-            <Banner728x90Ad className="hidden md:flex" />
-            {/* Mobile: 320x50 Banner */}
-            <Banner320x50Ad className="flex md:hidden" />
+            {isDesktop ? (
+              <Banner728x90Ad loading="eager" mountDelayMs={0} />
+            ) : (
+              <Banner320x50Ad loading="eager" mountDelayMs={0} />
+            )}
           </div>
 
           {/* 4. Secondary content: How It Works */}
@@ -178,8 +199,11 @@ export default function App() {
 
           {/* 7. Mid-Page Responsive Banner */}
           <div className="my-8">
-            <Banner728x90Ad className="hidden md:flex" />
-            <Banner320x50Ad className="flex md:hidden" />
+            {isDesktop ? (
+              <Banner728x90Ad loading="lazy" mountDelayMs={250} />
+            ) : (
+              <Banner320x50Ad loading="lazy" mountDelayMs={250} />
+            )}
           </div>
 
           {/* 8. Frequently Asked Questions */}
@@ -193,8 +217,11 @@ export default function App() {
 
           {/* 11. Pre-Footer Responsive Ad */}
           <div className="my-6">
-            <Banner728x90Ad className="hidden md:flex" />
-            <Banner320x50Ad className="flex md:hidden" />
+            {isDesktop ? (
+              <Banner728x90Ad loading="lazy" mountDelayMs={250} />
+            ) : (
+              <Banner320x50Ad loading="lazy" mountDelayMs={250} />
+            )}
           </div>
         </main>
 
@@ -204,7 +231,7 @@ export default function App() {
         />
 
         {/* 13. Mobile Floating Sticky Ad Bar (320x50, dismissible) */}
-        <StickyBottomAd className="md:hidden" />
+        {!isDesktop && <StickyBottomAd mountDelayMs={650} />}
 
         {/* Modals & Overlays - Lazy loaded on user interaction */}
         {isHistoryOpen && (

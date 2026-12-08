@@ -34,6 +34,7 @@ import {
   deleteHistoryItem,
   clearDownloadHistory,
 } from '../utils/history';
+import { useMediaQuery } from '../hooks/useMediaQuery';
 
 const DownloadHistory = React.lazy(() =>
   import('./DownloadHistory').then((m) => ({ default: m.DownloadHistory }))
@@ -53,6 +54,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
   const [copiedLink, setCopiedLink] = useState(false);
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
+  const isDesktop = useMediaQuery('(min-width: 768px)');
 
   useEffect(() => {
     setHistory(getDownloadHistory());
@@ -206,8 +208,11 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
 
         {/* Responsive Post-Downloader Banner */}
         <div className="my-5">
-          <Banner728x90Ad className="hidden md:flex" />
-          <Banner320x50Ad className="flex md:hidden" />
+          {isDesktop ? (
+            <Banner728x90Ad loading="eager" mountDelayMs={0} />
+          ) : (
+            <Banner320x50Ad loading="eager" mountDelayMs={0} />
+          )}
         </div>
 
         {/* Quick Summary & Share Strip */}
@@ -477,14 +482,17 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
 
         {/* Pre-Footer Responsive Banner */}
         <div className="my-5">
-          <Banner728x90Ad className="hidden md:flex" />
-          <Banner320x50Ad className="flex md:hidden" />
+          {isDesktop ? (
+            <Banner728x90Ad loading="lazy" mountDelayMs={250} />
+          ) : (
+            <Banner320x50Ad loading="lazy" mountDelayMs={250} />
+          )}
         </div>
       </main>
 
       <Footer onOpenLegal={(type) => setLegalModalType(type)} />
 
-      <StickyBottomAd className="md:hidden" />
+      {!isDesktop && <StickyBottomAd mountDelayMs={650} />}
 
       {isHistoryOpen && (
         <React.Suspense fallback={null}>
