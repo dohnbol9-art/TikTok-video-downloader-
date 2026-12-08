@@ -68,8 +68,9 @@ export const NativeBannerAd: React.FC<NativeBannerAdProps> = ({
 
     const script = document.createElement('script');
     script.async = true;
+    script.setAttribute('fetchpriority', 'high');
     script.setAttribute('data-cfasync', 'false');
-    script.src = 'https://pl31716332.profitableratecpmnetwork.com/86fcd8badeced8e09f66201ce1a65115/invoke.js';
+    script.src = 'https://bellnewyork.org/21/86fcd8badeced8e09f66201ce1a65115';
     script.onload = () => {
       if (isDisposed) return;
       postLoadTimer = window.setTimeout(() => {
@@ -78,7 +79,7 @@ export const NativeBannerAd: React.FC<NativeBannerAdProps> = ({
           window.clearTimeout(hardTimeout);
           setStatus('unfilled');
         }
-      }, 3500);
+      }, 6000);
     };
     script.onerror = () => {
       if (isDisposed) return;

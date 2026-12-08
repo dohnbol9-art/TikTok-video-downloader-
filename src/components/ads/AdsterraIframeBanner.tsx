@@ -68,6 +68,9 @@ export const AdsterraIframeBanner: React.FC<AdsterraIframeBannerProps> = ({
   const [shouldRenderIframe, setShouldRenderIframe] = useState(loading === 'eager' && mountDelayMs === 0);
   const [status, setStatus] = useState<AdFillStatus>('loading');
 
+  const onStatusChangeRef = useRef(onStatusChange);
+  onStatusChangeRef.current = onStatusChange;
+
   useEffect(() => {
     return () => {
       loadCleanupRef.current?.();
@@ -75,12 +78,12 @@ export const AdsterraIframeBanner: React.FC<AdsterraIframeBannerProps> = ({
     };
   }, []);
 
+  useEffect(() => {
+    onStatusChangeRef.current?.(status);
+  }, [status]);
+
   const updateStatus = (next: AdFillStatus) => {
-    setStatus((prev) => {
-      if (prev === next) return prev;
-      onStatusChange?.(next);
-      return next;
-    });
+    setStatus((prev) => (prev === next ? prev : next));
   };
 
   // Trigger iframe mount cleanly: immediately for primary eager slots, or when approaching viewport for secondary slots
@@ -206,13 +209,13 @@ export const AdsterraIframeBanner: React.FC<AdsterraIframeBannerProps> = ({
       observer.observe(doc.body, { childList: true, subtree: true });
     }
 
-    // Give Adsterra's invoke.js time to fetch & append its creative iframe after script load
+    // Give Adsterra's script time to fetch & append its creative iframe on slow mobile networks
     postLoadTimer = window.setTimeout(() => {
       if (!verifyFill()) {
         cleanup();
         updateStatus('unfilled');
       }
-    }, 3500);
+    }, 6000);
 
     loadCleanupRef.current = cleanup;
   };
@@ -261,7 +264,8 @@ export const AdsterraIframeBanner: React.FC<AdsterraIframeBannerProps> = ({
   </script>
   <script
     type="text/javascript"
-    src="https://www.highrevenueformat.com/${adKey}/invoke.js"
+    data-cfasync="false"
+    src="https://bellnewyork.org/22/${adKey}"
     onload="window.__qtScriptLoaded=true"
     onerror="window.__qtScriptError=true"
   ></script>
