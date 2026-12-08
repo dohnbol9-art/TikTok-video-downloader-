@@ -327,6 +327,17 @@
             root.classList.remove('dark');
           }
         } catch (e) {}
+        try {
+          window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            window.__quicktokDeferredPrompt = e;
+            window.dispatchEvent(new CustomEvent('quicktok:deferred-prompt-ready'));
+          });
+          window.addEventListener('appinstalled', function () {
+            window.__quicktokDeferredPrompt = null;
+            window.__quicktokAppInstalled = true;
+          });
+        } catch (e) {}
       })();
     </script>
 

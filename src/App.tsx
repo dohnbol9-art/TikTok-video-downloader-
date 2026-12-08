@@ -236,7 +236,7 @@ export default function App() {
         {!isDesktop && <StickyBottomAd mountDelayMs={650} />}
 
         {/* 14. Timed PWA App Install Popup & Offline Indicator */}
-        <PWAInstallPrompt delayMs={8000} />
+        <PWAInstallPrompt delayMs={3500} />
         <OfflineIndicator />
 
         {/* Modals & Overlays - Lazy loaded on user interaction */}

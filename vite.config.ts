@@ -113,6 +113,7 @@ export default defineConfig(({ command }) => {
         ],
         workbox: {
           globPatterns: ['**/*.{js,css,ico,png,webp,svg,woff,woff2}'],
+          globIgnores: ['**/assets/aistudio/**', '**/quicktok-tiktok-downloader-preview.jpg'],
           navigateFallback: null,
           cleanupOutdatedCaches: true,
           clientsClaim: true,

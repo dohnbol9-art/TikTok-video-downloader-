@@ -6,11 +6,17 @@ export interface BeforeInstallPromptEvent extends Event {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 }
 
+declare global {
+  interface Window {
+    __quicktokDeferredPrompt?: BeforeInstallPromptEvent | null;
+    __quicktokAppInstalled?: boolean;
+  }
+}
+
 const DISMISS_STORAGE_KEY = 'quicktok_pwa_install_dismissed_at';
-const DISMISS_COOLDOWN_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+const DISMISS_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
 export const OPEN_PWA_PROMPT_EVENT = 'quicktok:open-pwa-install';
 
-// Capture beforeinstallprompt at module load so early browser events are never missed
 let sharedDeferredPrompt: BeforeInstallPromptEvent | null = null;
 let sharedIsInstalled = false;
 const subscribers = new Set<() => void>();
@@ -22,6 +28,7 @@ function notifySubscribers() {
 function detectStandalone(): boolean {
   if (typeof window === 'undefined') return false;
   return (
+    Boolean(window.__quicktokAppInstalled) ||
     window.matchMedia('(display-mode: standalone)').matches ||
     (window.navigator as unknown as { standalone?: boolean }).standalone === true
   );
@@ -30,15 +37,30 @@ function detectStandalone(): boolean {
 if (typeof window !== 'undefined') {
   sharedIsInstalled = detectStandalone();
 
+  // Pick up event if it already fired during initial HTML parsing
+  if (window.__quicktokDeferredPrompt) {
+    sharedDeferredPrompt = window.__quicktokDeferredPrompt;
+  }
+
+  window.addEventListener('quicktok:deferred-prompt-ready', () => {
+    if (window.__quicktokDeferredPrompt) {
+      sharedDeferredPrompt = window.__quicktokDeferredPrompt;
+      notifySubscribers();
+    }
+  });
+
   window.addEventListener('beforeinstallprompt', (e: Event) => {
     e.preventDefault();
     sharedDeferredPrompt = e as BeforeInstallPromptEvent;
+    window.__quicktokDeferredPrompt = sharedDeferredPrompt;
     notifySubscribers();
   });
 
   window.addEventListener('appinstalled', () => {
     sharedIsInstalled = true;
     sharedDeferredPrompt = null;
+    window.__quicktokDeferredPrompt = null;
+    window.__quicktokAppInstalled = true;
     notifySubscribers();
     trackAnalyticsEvent('pwa_install_accepted', { source: 'browser_appinstalled' });
   });
@@ -73,7 +95,12 @@ export function usePWAInstall() {
     const forceUpdate = () => setTick((n) => n + 1);
     subscribers.add(forceUpdate);
 
-    // Detect device platform cleanly
+    // Sync deferred prompt again in case it arrived between module init and mount
+    if (window.__quicktokDeferredPrompt && !sharedDeferredPrompt) {
+      sharedDeferredPrompt = window.__quicktokDeferredPrompt;
+      forceUpdate();
+    }
+
     const ua = window.navigator.userAgent.toLowerCase();
     const isIOSDevice =
       /iphone|ipad|ipod/.test(ua) ||
@@ -81,7 +108,6 @@ export function usePWAInstall() {
     setIsIOS(isIOSDevice);
     setIsAndroid(/android/.test(ua));
 
-    // Listen for display-mode changes (e.g., installed while open)
     const mediaQuery = window.matchMedia('(display-mode: standalone)');
     const handleDisplayChange = () => {
       sharedIsInstalled = detectStandalone();
@@ -105,15 +131,17 @@ export function usePWAInstall() {
   }, []);
 
   const install = useCallback(async (): Promise<'accepted' | 'dismissed' | 'unavailable'> => {
-    if (!sharedDeferredPrompt) {
+    const promptEvent = sharedDeferredPrompt || window.__quicktokDeferredPrompt;
+    if (!promptEvent) {
       return 'unavailable';
     }
     try {
-      await sharedDeferredPrompt.prompt();
-      const { outcome } = await sharedDeferredPrompt.userChoice;
+      await promptEvent.prompt();
+      const { outcome } = await promptEvent.userChoice;
       if (outcome === 'accepted') {
         sharedIsInstalled = true;
         sharedDeferredPrompt = null;
+        window.__quicktokDeferredPrompt = null;
         notifySubscribers();
         return 'accepted';
       }
@@ -129,13 +157,13 @@ export function usePWAInstall() {
     try {
       window.localStorage.setItem(DISMISS_STORAGE_KEY, String(Date.now()));
     } catch {
-      // Ignore storage quota / privacy mode restrictions
+      // Ignore storage restrictions
     }
     trackAnalyticsEvent('pwa_install_dismissed', { source: 'in_app_popup' });
   }, []);
 
   return {
-    isInstallable: Boolean(sharedDeferredPrompt),
+    isInstallable: Boolean(sharedDeferredPrompt || (typeof window !== 'undefined' && window.__quicktokDeferredPrompt)),
     isInstalled: sharedIsInstalled,
     isIOS,
     isAndroid,

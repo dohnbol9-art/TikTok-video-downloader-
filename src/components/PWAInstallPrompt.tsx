@@ -1,17 +1,21 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Download, X, Share, PlusSquare, MoreVertical, Smartphone } from 'lucide-react';
 import { usePWAInstall, OPEN_PWA_PROMPT_EVENT } from '../hooks/usePWAInstall';
 import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface PWAInstallPromptProps {
-  /** Delay before automatically showing the install popup after visiting (default: 8000ms) */
+  /** Delay before automatically showing the install popup after visiting (default: 3500ms) */
   delayMs?: number;
 }
 
-export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 8000 }) => {
+export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 3500 }) => {
   const { isInstallable, isInstalled, isIOS, isDismissed, install, dismissPopup } = usePWAInstall();
   const [isOpen, setIsOpen] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
+
+  // Keep latest flags in refs so timer does not reset when beforeinstallprompt or platform detection updates
+  const latestRef = useRef({ isInstallable, isIOS });
+  latestRef.current = { isInstallable, isIOS };
 
   // Show popup automatically after delayMs for non-installed visitors who have not dismissed recently
   useEffect(() => {
@@ -23,13 +27,13 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 80
       setIsOpen(true);
       trackAnalyticsEvent('pwa_prompt_shown', {
         trigger: 'timed_visit',
-        installable: isInstallable,
-        ios: isIOS,
+        installable: latestRef.current.isInstallable,
+        ios: latestRef.current.isIOS,
       });
     }, delayMs);
 
     return () => window.clearTimeout(timer);
-  }, [delayMs, isInstalled, isDismissed, isInstallable, isIOS]);
+  }, [delayMs, isInstalled, isDismissed]);
 
   // Allow Header / UI install buttons to open the popup explicitly at any time
   useEffect(() => {
@@ -38,15 +42,15 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 80
         setIsOpen(true);
         trackAnalyticsEvent('pwa_prompt_shown', {
           trigger: 'manual_button',
-          installable: isInstallable,
-          ios: isIOS,
+          installable: latestRef.current.isInstallable,
+          ios: latestRef.current.isIOS,
         });
       }
     };
 
     window.addEventListener(OPEN_PWA_PROMPT_EVENT, handleOpenRequest);
     return () => window.removeEventListener(OPEN_PWA_PROMPT_EVENT, handleOpenRequest);
-  }, [isInstalled, isInstallable, isIOS]);
+  }, [isInstalled]);
 
   // Hide immediately if the user finishes installing the app
   useEffect(() => {
@@ -92,9 +96,9 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 80
       aria-modal="false"
       aria-labelledby="pwa-install-title"
       aria-describedby="pwa-install-desc"
-      className="fixed inset-x-3 bottom-24 z-50 mx-auto max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-300 md:inset-x-auto md:right-6 md:bottom-6 md:w-[376px]"
+      className="fixed inset-x-3 bottom-24 z-[9990] mx-auto max-w-sm transition-all duration-300 md:inset-x-auto md:right-6 md:bottom-6 md:w-[376px]"
     >
-      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl ring-1 ring-black/5 dark:border-[#2a303b] dark:bg-[#15181d] dark:ring-white/10">
+      <div className="relative overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl ring-1 ring-black/10 dark:border-[#2a303b] dark:bg-[#15181d] dark:ring-white/10">
         {/* Top brand accent strip */}
         <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-400 via-rose-500 to-rose-600" />
 
@@ -132,7 +136,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 80
               id="pwa-install-desc"
               className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#b8bec9]"
             >
-              Add QuickTok to your home screen for instant 1-tap TikTok HD video &amp; MP3 downloads.
+              Install QuickTok on your device for instant 1-tap TikTok HD video &amp; MP3 downloads.
             </p>
           </div>
         </div>
@@ -179,13 +183,22 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 80
                 </span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={handleClose}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
-            >
-              Got it
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
+              >
+                Got it
+              </button>
+              <button
+                type="button"
+                onClick={handleClose}
+                className="min-h-[44px] rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-[#2a303b] dark:text-slate-200 dark:hover:bg-[#1e232b]"
+              >
+                Not now
+              </button>
+            </div>
           </div>
         ) : (
           <div className="mt-3.5 space-y-3">
@@ -208,13 +221,22 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 80
                 </span>
               </div>
             </div>
-            <button
-              type="button"
-              onClick={handleClose}
-              className="flex min-h-[44px] w-full items-center justify-center rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
-            >
-              Got it
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleClose}
+                className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl bg-rose-600 px-4 py-2 text-xs font-bold text-white transition-colors hover:bg-rose-700"
+              >
+                Got it
+              </button>
+              <button
+                type="button"
+                onClick={handleClose}
+                className="min-h-[44px] rounded-xl border border-slate-200 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-[#2a303b] dark:text-slate-200 dark:hover:bg-[#1e232b]"
+              >
+                Not now
+              </button>
+            </div>
           </div>
         )}
       </div>
