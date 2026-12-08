@@ -9,16 +9,16 @@ interface PWAInstallPromptProps {
 }
 
 export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 3000 }) => {
-  const { isInstallable, isInstalled, isIOS, isInIframe, isDismissed, install, dismissPopup } =
+  const { isInstallable, isInstalled, isInIframe, isDismissed, install, dismissPopup } =
     usePWAInstall();
   const [isOpen, setIsOpen] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  const latestRef = useRef({ isInstallable, isIOS, isInIframe });
-  latestRef.current = { isInstallable, isIOS, isInIframe };
+  const latestRef = useRef({ isInstallable, isInIframe });
+  latestRef.current = { isInstallable, isInIframe };
 
-  // Always show the Download App popup after delayMs unless already installed or dismissed this session
+  // Show the Download App popup automatically after delayMs unless already installed or dismissed this session
   useEffect(() => {
     if (isInstalled || isDismissed) {
       return;
@@ -36,7 +36,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 30
     return () => window.clearTimeout(timer);
   }, [delayMs, isInstalled, isDismissed]);
 
-  // Allow Header Download App button to open the popup on demand if native prompt isn't ready
+  // Allow Header Download App button to open the popup cleanly on demand
   useEffect(() => {
     const handleOpenRequest = () => {
       if (!isInstalled) {
@@ -60,7 +60,7 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 30
     }
   }, [isInstalled]);
 
-  // Clear any fallback status notice automatically as soon as native installability arrives
+  // Clear status notice automatically if native installability becomes ready
   useEffect(() => {
     if (isInstallable && statusMessage) {
       setStatusMessage(null);
@@ -87,22 +87,19 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 30
   const handleDownloadAppClick = async () => {
     if (isInstalling) return;
 
-    if (isInstallable) {
-      setIsInstalling(true);
-      const outcome = await install();
-      setIsInstalling(false);
-      if (outcome === 'accepted' || outcome === 'dismissed') {
-        setIsOpen(false);
-        return;
-      }
+    setIsInstalling(true);
+    const outcome = await install();
+    setIsInstalling(false);
+
+    if (outcome === 'accepted' || outcome === 'dismissed') {
+      setIsOpen(false);
+      return;
     }
 
     if (isInIframe) {
-      setStatusMessage('Open this link directly in Chrome or Edge to install in one click.');
-    } else if (isIOS) {
-      setStatusMessage('In Safari, tap Share then Add to Home Screen to install.');
+      setStatusMessage('Open this site in a full browser tab to complete one-click installation.');
     } else {
-      setStatusMessage('Use Chrome or Edge (not private mode) for one-click app install.');
+      setStatusMessage('One-click app install is unavailable in this browser session.');
     }
   };
 
@@ -181,7 +178,6 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 30
           </button>
         </div>
 
-        {/* Brief inline note shown only if user clicks while browser physically blocks 1-click install */}
         {statusMessage && (
           <p className="mt-2.5 rounded-lg bg-slate-100 px-3 py-2 text-[11px] font-medium text-slate-700 dark:bg-[#0e1116] dark:text-slate-300">
             {statusMessage}
