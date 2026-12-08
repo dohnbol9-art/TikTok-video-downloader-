@@ -120,6 +120,17 @@ export default defineConfig(({ command }) => {
           skipWaiting: true,
           runtimeCaching: [
             {
+              urlPattern: /^https?:\/\/[^/]+\/$/,
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'quicktok-home-shell',
+                networkTimeoutSeconds: 3,
+                cacheableResponse: {
+                  statuses: [0, 200],
+                },
+              },
+            },
+            {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
               options: {

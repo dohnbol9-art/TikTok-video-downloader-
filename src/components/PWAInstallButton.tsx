@@ -1,6 +1,6 @@
 import React from 'react';
 import { Download } from 'lucide-react';
-import { usePWAInstall } from '../hooks/usePWAInstall';
+import { usePWAInstall, triggerOpenPWAInstallPrompt } from '../hooks/usePWAInstall';
 
 interface PWAInstallButtonProps {
   compactMobile?: boolean;
@@ -9,13 +9,17 @@ interface PWAInstallButtonProps {
 export const PWAInstallButton: React.FC<PWAInstallButtonProps> = ({ compactMobile = false }) => {
   const { isInstallable, isInstalled, install } = usePWAInstall();
 
-  // Only show when 1-click native install is available and app is not already installed
-  if (isInstalled || !isInstallable) {
+  // Hide only when already running as an installed standalone PWA
+  if (isInstalled) {
     return null;
   }
 
   const handleClick = async () => {
-    await install();
+    if (isInstallable) {
+      const outcome = await install();
+      if (outcome !== 'unavailable') return;
+    }
+    triggerOpenPWAInstallPrompt();
   };
 
   return (

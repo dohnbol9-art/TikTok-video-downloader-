@@ -1,60 +1,75 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Download, X, Smartphone } from 'lucide-react';
 import { usePWAInstall, OPEN_PWA_PROMPT_EVENT } from '../hooks/usePWAInstall';
 import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface PWAInstallPromptProps {
-  /** Delay after installability is detected before showing the 1-click popup (default: 2500ms) */
+  /** Delay before automatically showing the Download App popup after visiting (default: 3000ms) */
   delayMs?: number;
 }
 
-export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 2500 }) => {
-  const { isInstallable, isInstalled, isDismissed, install, dismissPopup } = usePWAInstall();
+export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 3000 }) => {
+  const { isInstallable, isInstalled, isIOS, isInIframe, isDismissed, install, dismissPopup } =
+    usePWAInstall();
   const [isOpen, setIsOpen] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
+  const [statusMessage, setStatusMessage] = useState<string | null>(null);
 
-  // Only show the popup automatically when native 1-click installation (beforeinstallprompt) is available
+  const latestRef = useRef({ isInstallable, isIOS, isInIframe });
+  latestRef.current = { isInstallable, isIOS, isInIframe };
+
+  // Always show the Download App popup after delayMs unless already installed or dismissed this session
   useEffect(() => {
-    if (!isInstallable || isInstalled || isDismissed) {
+    if (isInstalled || isDismissed) {
       return;
     }
 
     const timer = window.setTimeout(() => {
+      setStatusMessage(null);
       setIsOpen(true);
       trackAnalyticsEvent('pwa_prompt_shown', {
         trigger: 'timed_visit',
-        installable: true,
+        installable: latestRef.current.isInstallable,
       });
     }, delayMs);
 
     return () => window.clearTimeout(timer);
-  }, [delayMs, isInstallable, isInstalled, isDismissed]);
+  }, [delayMs, isInstalled, isDismissed]);
 
-  // Allow Header / UI install button to open the 1-click prompt explicitly if installable
+  // Allow Header Download App button to open the popup on demand if native prompt isn't ready
   useEffect(() => {
     const handleOpenRequest = () => {
-      if (isInstallable && !isInstalled) {
+      if (!isInstalled) {
+        setStatusMessage(null);
         setIsOpen(true);
         trackAnalyticsEvent('pwa_prompt_shown', {
           trigger: 'manual_button',
-          installable: true,
+          installable: latestRef.current.isInstallable,
         });
       }
     };
 
     window.addEventListener(OPEN_PWA_PROMPT_EVENT, handleOpenRequest);
     return () => window.removeEventListener(OPEN_PWA_PROMPT_EVENT, handleOpenRequest);
-  }, [isInstallable, isInstalled]);
+  }, [isInstalled]);
 
-  // Hide immediately if installed or installability is no longer active
+  // Hide immediately if installed
   useEffect(() => {
-    if (isInstalled || !isInstallable) {
+    if (isInstalled) {
       setIsOpen(false);
     }
-  }, [isInstalled, isInstallable]);
+  }, [isInstalled]);
+
+  // Clear any fallback status notice automatically as soon as native installability arrives
+  useEffect(() => {
+    if (isInstallable && statusMessage) {
+      setStatusMessage(null);
+    }
+  }, [isInstallable, statusMessage]);
 
   const handleClose = useCallback(() => {
     setIsOpen(false);
+    setStatusMessage(null);
     dismissPopup();
   }, [dismissPopup]);
 
@@ -69,17 +84,29 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 25
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isOpen, handleClose]);
 
-  const handleInstallClick = async () => {
-    if (!isInstallable || isInstalling) return;
-    setIsInstalling(true);
-    const outcome = await install();
-    setIsInstalling(false);
-    if (outcome === 'accepted' || outcome === 'dismissed') {
-      setIsOpen(false);
+  const handleDownloadAppClick = async () => {
+    if (isInstalling) return;
+
+    if (isInstallable) {
+      setIsInstalling(true);
+      const outcome = await install();
+      setIsInstalling(false);
+      if (outcome === 'accepted' || outcome === 'dismissed') {
+        setIsOpen(false);
+        return;
+      }
+    }
+
+    if (isInIframe) {
+      setStatusMessage('Open this link directly in Chrome or Edge to install in one click.');
+    } else if (isIOS) {
+      setStatusMessage('In Safari, tap Share then Add to Home Screen to install.');
+    } else {
+      setStatusMessage('Use Chrome or Edge (not private mode) for one-click app install.');
     }
   };
 
-  if (isInstalled || !isInstallable || !isOpen) {
+  if (isInstalled || !isOpen) {
     return null;
   }
 
@@ -134,11 +161,11 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 25
           </div>
         </div>
 
-        {/* One-Click Native Install Action */}
+        {/* One-Click Primary Download App Action */}
         <div className="mt-4 flex items-center gap-2">
           <button
             type="button"
-            onClick={handleInstallClick}
+            onClick={handleDownloadAppClick}
             disabled={isInstalling}
             className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-rose-700 disabled:opacity-60"
           >
@@ -153,6 +180,13 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 25
             Not now
           </button>
         </div>
+
+        {/* Brief inline note shown only if user clicks while browser physically blocks 1-click install */}
+        {statusMessage && (
+          <p className="mt-2.5 rounded-lg bg-slate-100 px-3 py-2 text-[11px] font-medium text-slate-700 dark:bg-[#0e1116] dark:text-slate-300">
+            {statusMessage}
+          </p>
+        )}
       </div>
     </aside>
   );

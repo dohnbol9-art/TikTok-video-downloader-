@@ -13,8 +13,7 @@ declare global {
   }
 }
 
-const DISMISS_STORAGE_KEY = 'quicktok_pwa_install_dismissed_at';
-const DISMISS_COOLDOWN_MS = 24 * 60 * 60 * 1000; // 24 hours
+const DISMISS_SESSION_KEY = 'quicktok_pwa_prompt_dismissed';
 export const OPEN_PWA_PROMPT_EVENT = 'quicktok:open-pwa-install';
 
 let sharedDeferredPrompt: BeforeInstallPromptEvent | null = null;
@@ -37,7 +36,6 @@ function detectStandalone(): boolean {
 if (typeof window !== 'undefined') {
   sharedIsInstalled = detectStandalone();
 
-  // Pick up event if it already fired during initial HTML parsing
   if (window.__quicktokDeferredPrompt) {
     sharedDeferredPrompt = window.__quicktokDeferredPrompt;
   }
@@ -69,11 +67,7 @@ if (typeof window !== 'undefined') {
 function readDismissedState(): boolean {
   if (typeof window === 'undefined') return false;
   try {
-    const raw = window.localStorage.getItem(DISMISS_STORAGE_KEY);
-    if (!raw) return false;
-    const dismissedAt = Number(raw);
-    if (!Number.isFinite(dismissedAt)) return false;
-    return Date.now() - dismissedAt < DISMISS_COOLDOWN_MS;
+    return window.sessionStorage.getItem(DISMISS_SESSION_KEY) === '1';
   } catch {
     return false;
   }
@@ -88,14 +82,13 @@ export function triggerOpenPWAInstallPrompt(): void {
 export function usePWAInstall() {
   const [, setTick] = useState(0);
   const [isIOS, setIsIOS] = useState(false);
-  const [isAndroid, setIsAndroid] = useState(false);
+  const [isInIframe, setIsInIframe] = useState(false);
   const [isDismissed, setIsDismissed] = useState<boolean>(() => readDismissedState());
 
   useEffect(() => {
     const forceUpdate = () => setTick((n) => n + 1);
     subscribers.add(forceUpdate);
 
-    // Sync deferred prompt again in case it arrived between module init and mount
     if (window.__quicktokDeferredPrompt && !sharedDeferredPrompt) {
       sharedDeferredPrompt = window.__quicktokDeferredPrompt;
       forceUpdate();
@@ -106,7 +99,12 @@ export function usePWAInstall() {
       /iphone|ipad|ipod/.test(ua) ||
       (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
     setIsIOS(isIOSDevice);
-    setIsAndroid(/android/.test(ua));
+
+    try {
+      setIsInIframe(window.self !== window.top);
+    } catch {
+      setIsInIframe(true);
+    }
 
     const mediaQuery = window.matchMedia('(display-mode: standalone)');
     const handleDisplayChange = () => {
@@ -155,7 +153,7 @@ export function usePWAInstall() {
   const dismissPopup = useCallback(() => {
     setIsDismissed(true);
     try {
-      window.localStorage.setItem(DISMISS_STORAGE_KEY, String(Date.now()));
+      window.sessionStorage.setItem(DISMISS_SESSION_KEY, '1');
     } catch {
       // Ignore storage restrictions
     }
@@ -163,10 +161,12 @@ export function usePWAInstall() {
   }, []);
 
   return {
-    isInstallable: Boolean(sharedDeferredPrompt || (typeof window !== 'undefined' && window.__quicktokDeferredPrompt)),
+    isInstallable: Boolean(
+      sharedDeferredPrompt || (typeof window !== 'undefined' && window.__quicktokDeferredPrompt)
+    ),
     isInstalled: sharedIsInstalled,
     isIOS,
-    isAndroid,
+    isInIframe,
     isDismissed,
     install,
     dismissPopup,
