@@ -4,6 +4,7 @@ import { ProcessingStatus, VideoMetadata } from '../types';
 import { validateClientTikTokUrl } from '../utils/url';
 import { VideoResultCard, VideoResultCardRef } from './VideoResultCard';
 import { getApiEndpoint } from '../config';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface DownloaderProps {
   onSuccessDownload: (item: {
@@ -185,6 +186,7 @@ export const Downloader: React.FC<DownloaderProps> = ({ onSuccessDownload }) => 
     if (!trimmed) {
       setStatus('ERROR');
       setErrorMessage('Please enter a valid supported TikTok video URL.');
+      trackAnalyticsEvent('video_process_error', { mode: 'single', error_reason: 'empty_url' });
       return;
     }
 
@@ -196,6 +198,7 @@ export const Downloader: React.FC<DownloaderProps> = ({ onSuccessDownload }) => 
     if (!clientValidation.isValid) {
       setStatus('ERROR');
       setErrorMessage(clientValidation.error || 'Please enter a valid supported TikTok video URL.');
+      trackAnalyticsEvent('video_process_error', { mode: 'single', error_reason: 'invalid_url' });
       return;
     }
 
@@ -206,11 +209,16 @@ export const Downloader: React.FC<DownloaderProps> = ({ onSuccessDownload }) => 
     if (!result.success || !result.data) {
       setStatus('ERROR');
       setErrorMessage(result.error || 'Service temporarily unavailable. Please try again.');
+      trackAnalyticsEvent('video_process_error', { mode: 'single', error_reason: 'provider_unavailable' });
       return;
     }
 
     setMetadata(result.data);
     setStatus('SUCCESS');
+    trackAnalyticsEvent('video_process_success', {
+      mode: 'single',
+      format_count: result.data.formats.length,
+    });
     
     setTimeout(() => {
       const resultEl = document.getElementById('video-download-result');
@@ -243,6 +251,7 @@ export const Downloader: React.FC<DownloaderProps> = ({ onSuccessDownload }) => 
         const validation = validateClientTikTokUrl(item.url);
         if (!validation.isValid) {
           setBatchItems(prev => prev.map(it => it.id === item.id ? { ...it, status: 'ERROR', error: validation.error } : it));
+          trackAnalyticsEvent('video_process_error', { mode: 'batch', error_reason: 'invalid_url' });
           return;
         }
 
@@ -250,8 +259,13 @@ export const Downloader: React.FC<DownloaderProps> = ({ onSuccessDownload }) => 
         if (result.success && result.data) {
           batchCardRefs.current[item.id] = createRef<VideoResultCardRef>();
           setBatchItems(prev => prev.map(it => it.id === item.id ? { ...it, status: 'SUCCESS', metadata: result.data! } : it));
+          trackAnalyticsEvent('video_process_success', {
+            mode: 'batch',
+            format_count: result.data.formats.length,
+          });
         } else {
           setBatchItems(prev => prev.map(it => it.id === item.id ? { ...it, status: 'ERROR', error: result.error || 'Failed' } : it));
+          trackAnalyticsEvent('video_process_error', { mode: 'batch', error_reason: 'provider_unavailable' });
         }
       }));
 

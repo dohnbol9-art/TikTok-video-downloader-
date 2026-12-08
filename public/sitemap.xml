@@ -1,13 +1,335 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- Homepage (Primary Canonical Destination for All Searches) -->
+  <!-- Homepage (English Primary) with Reciprocal International Hreflang -->
   <url>
     <loc>https://www.quicktok.online/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+
+  <!-- 11 Distinct-Intent Canonical English Downloader Guides -->
+  <url>
+    <loc>https://www.quicktok.online/tiktok-downloader-without-watermark</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/tiktok-video-downloader-hd</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/tiktok-to-mp3</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/tiktok-mp4-downloader</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/download-tiktok-videos-android</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/download-tiktok-videos-iphone</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/save-tiktok-videos-pc</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/batch-tiktok-downloader</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/tiktok-downloader-apk-alternative</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/tiktok-video-downloader-with-username</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/how-to-download-tiktok-videos</loc>
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- 12 Localized International Editions with Full Reciprocal Hreflang -->
+  <url>
+    <loc>https://www.quicktok.online/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/fr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/id/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/tr/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/vi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/hi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.quicktok.online/ru/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.quicktok.online/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.quicktok.online/es/" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://www.quicktok.online/pt/" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.quicktok.online/fr/" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://www.quicktok.online/de/" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://www.quicktok.online/ar/" />
+    <xhtml:link rel="alternate" hreflang="id" href="https://www.quicktok.online/id/" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://www.quicktok.online/ja/" />
+    <xhtml:link rel="alternate" hreflang="tr" href="https://www.quicktok.online/tr/" />
+    <xhtml:link rel="alternate" hreflang="vi" href="https://www.quicktok.online/vi/" />
+    <xhtml:link rel="alternate" hreflang="hi" href="https://www.quicktok.online/hi/" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://www.quicktok.online/ko/" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://www.quicktok.online/ru/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.quicktok.online/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
   </url>
 </urlset>

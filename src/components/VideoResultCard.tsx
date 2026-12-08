@@ -18,6 +18,7 @@ import {
   Image as ImageIcon,
 } from 'lucide-react';
 import { getApiEndpoint } from '../config';
+import { trackAnalyticsEvent } from '../utils/analytics';
 
 interface VideoResultCardProps {
   metadata: VideoMetadata;
@@ -115,8 +116,17 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
   const startDownload = async (formatId: string, downloadUrl?: string, extension = 'mp4') => {
     if (!downloadUrl && !metadata.isDownloadReady) {
       setErrorMessage('Direct media stream provider is not configured. Please see server configuration.');
+      trackAnalyticsEvent('download_error', {
+        format: extension.toUpperCase(),
+        error_reason: 'unconfigured_provider',
+      });
       return;
     }
+
+    trackAnalyticsEvent('download_start', {
+      format: extension.toUpperCase(),
+      format_id: formatId,
+    });
 
     setActiveDownloadId(formatId);
     setDownloadState('preparing');
@@ -147,6 +157,10 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
           setDownloadPercent(100);
           setDownloadStatusText('100% Complete · Full HD Video downloading from CDN!');
           setDownloadState('completed');
+          trackAnalyticsEvent('download_complete', {
+            format: extension.toUpperCase(),
+            delivery: 'direct_cdn',
+          });
           onDownloadComplete(extension.toUpperCase());
           return;
         }
@@ -195,6 +209,10 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
         setDownloadPercent(100);
         setDownloadStatusText('100% Complete · Full HD Video downloading from CDN!');
         setDownloadState('completed');
+        trackAnalyticsEvent('download_complete', {
+          format: extension.toUpperCase(),
+          delivery: 'direct_cdn_fallback',
+        });
         onDownloadComplete(extension.toUpperCase());
         return;
       }
@@ -220,6 +238,10 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
 
       setDownloadState('completed');
       setDownloadStatusText('100% Complete · Video saved to device!');
+      trackAnalyticsEvent('download_complete', {
+        format: extension.toUpperCase(),
+        delivery: 'stream_blob',
+      });
       onDownloadComplete(extension.toUpperCase());
 
       setTimeout(() => {
@@ -234,6 +256,10 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
       setDownloadState('failed');
       const msg = err instanceof Error ? err.message : 'Download failed. Please try again.';
       setErrorMessage(msg);
+      trackAnalyticsEvent('download_error', {
+        format: extension.toUpperCase(),
+        error_reason: 'stream_failed',
+      });
       setTimeout(() => {
         setDownloadState('idle');
         setActiveDownloadId(null);
@@ -248,6 +274,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
   // Mobile Web Share API: Triggers native iOS / Android "Save Video" straight into Photos / Gallery
   const saveToPhoneGallery = async (downloadUrl?: string) => {
     if (!downloadUrl) return;
+    trackAnalyticsEvent('download_start', { format: 'MP4', format_id: 'phone_gallery' });
     setIsSharing(true);
     setErrorMessage(null);
     setDownloadPercent(0);
@@ -265,6 +292,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
         setDownloadPercent(100);
         setDownloadStatusText('100% Complete · Saved to device!');
         setShowPhoneGuide(true);
+        trackAnalyticsEvent('download_complete', { format: 'MP4', delivery: 'phone_gallery_direct' });
         onDownloadComplete('MP4 (Phone Gallery)');
         return;
       }
@@ -296,6 +324,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
         setDownloadPercent(100);
         setDownloadStatusText('100% Complete · Saved to device!');
         setShowPhoneGuide(true);
+        trackAnalyticsEvent('download_complete', { format: 'MP4', delivery: 'phone_gallery_fallback' });
         onDownloadComplete('MP4 (Phone Gallery)');
         return;
       }
@@ -317,6 +346,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
           title: metadata.title || 'TikTok Video',
           text: `Saved with QuickTok`,
         });
+        trackAnalyticsEvent('download_complete', { format: 'MP4', delivery: 'phone_gallery_share' });
         onDownloadComplete('MP4 (Phone Gallery)');
       } else {
         // Fallback: direct blob download and show visual gallery instructions
@@ -329,11 +359,13 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
         document.body.removeChild(link);
         setTimeout(() => window.URL.revokeObjectURL(objectUrl), 10000);
         setShowPhoneGuide(true);
+        trackAnalyticsEvent('download_complete', { format: 'MP4', delivery: 'phone_gallery_blob' });
         onDownloadComplete('MP4 (Saved)');
       }
     } catch (err: unknown) {
       if ((err as Error)?.name !== 'AbortError') {
         setShowPhoneGuide(true);
+        trackAnalyticsEvent('download_error', { format: 'MP4', error_reason: 'phone_gallery_fallback' });
       }
     } finally {
       setIsSharing(false);

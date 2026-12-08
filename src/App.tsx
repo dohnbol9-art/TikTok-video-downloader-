@@ -28,6 +28,8 @@ import {
   deleteHistoryItem,
   clearDownloadHistory,
 } from './utils/history';
+import { findLandingPageByPath, normalizePathname } from './seo/landingPages';
+import { CONSOLIDATED_REDIRECTS } from './seo/navigationLinks';
 
 // Dynamic component code splitting
 const DownloadHistory = React.lazy(() =>
@@ -36,12 +38,16 @@ const DownloadHistory = React.lazy(() =>
 const LegalModal = React.lazy(() =>
   import('./components/LegalModal').then((m) => ({ default: m.LegalModal }))
 );
+const SubpageRouter = React.lazy(() =>
+  import('./components/SubpageRouter').then((m) => ({ default: m.SubpageRouter }))
+);
 
 export default function App() {
-  const isSubpage =
-    typeof window !== 'undefined' &&
-    window.location.pathname !== '/' &&
-    window.location.pathname !== '';
+  const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
+  const normalizedPath = normalizePathname(pathname);
+  const consolidatedTarget = CONSOLIDATED_REDIRECTS[normalizedPath];
+  const matchedLandingPage = findLandingPageByPath(pathname);
+  const isHomePath = normalizedPath === '/' || normalizedPath === '/index.html';
 
   const [history, setHistory] = useState<HistoryItem[]>([]);
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -86,7 +92,24 @@ export default function App() {
     setHistory([]);
   };
 
-  if (isSubpage) {
+  if (consolidatedTarget) {
+    if (typeof window !== 'undefined') {
+      window.location.replace(consolidatedTarget);
+    }
+    return null;
+  }
+
+  if (matchedLandingPage) {
+    return (
+      <ThemeProvider>
+        <React.Suspense fallback={null}>
+          <SubpageRouter pathname={pathname} />
+        </React.Suspense>
+      </ThemeProvider>
+    );
+  }
+
+  if (!isHomePath) {
     if (typeof window !== 'undefined') {
       window.location.replace('/');
     }

@@ -5,6 +5,7 @@ import { app } from './server/app.ts';
 import { config } from './server/config/env.ts';
 import { logger } from './server/utils/logger.ts';
 import { LANDING_PAGES, findLandingPageByPath } from './src/seo/landingPages.ts';
+import { CONSOLIDATED_REDIRECTS } from './src/seo/navigationLinks.ts';
 
 const PORT = process.env.PORT ? parseInt(process.env.PORT, 10) : config.port || 3000;
 const distPath = path.resolve(process.cwd(), 'dist');
@@ -50,15 +51,24 @@ app.get('/feed.xml', (req, res) => {
   });
 });
 
-// Explicit 308 permanent redirect for all subpages to the primary homepage
-for (const page of LANDING_PAGES) {
-  const routes = page.slug.endsWith('/')
-    ? [page.slug, page.slug.slice(0, -1)]
-    : [page.slug, `${page.slug}/`];
-
-  app.get(routes, (_req, res) => {
-    return res.redirect(308, '/');
+// Permanent 308 consolidation for redundant English keyword variations
+for (const [source, destination] of Object.entries(CONSOLIDATED_REDIRECTS)) {
+  app.get([source, `${source}/`], (_req, res) => {
+    return res.redirect(308, destination);
   });
+}
+
+// Trailing-slash normalization for international edition routes (e.g. /ar -> /ar/)
+for (const page of LANDING_PAGES) {
+  if (page.category === 'intl' && page.slug.endsWith('/')) {
+    const withoutSlash = page.slug.slice(0, -1);
+    app.get(withoutSlash, (req, res, next) => {
+      if (!req.path.endsWith('/')) {
+        return res.redirect(308, page.slug);
+      }
+      return next();
+    });
+  }
 }
 
 // Serve static frontend files in production
