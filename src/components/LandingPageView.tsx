@@ -499,7 +499,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
 
       {!isDesktop && <StickyBottomAd mountDelayMs={650} />}
 
-      <PWAInstallPrompt delayMs={3500} />
+      <PWAInstallPrompt delayMs={2500} />
       <OfflineIndicator />
 
       {isHistoryOpen && (
