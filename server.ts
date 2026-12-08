@@ -71,6 +71,17 @@ for (const page of LANDING_PAGES) {
   }
 }
 
+// Ensure service worker updates are never served stale by proxies or browsers
+app.get('/sw.js', (_req, res, next) => {
+  const swPath = path.join(distPath, 'sw.js');
+  if (fs.existsSync(swPath)) {
+    res.setHeader('Content-Type', 'application/javascript; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    return res.sendFile(swPath);
+  }
+  return next();
+});
+
 // Serve static frontend files in production
 app.use(express.static(distPath, { maxAge: '1d', index: false }));
 

@@ -35,6 +35,9 @@ import {
   clearDownloadHistory,
 } from '../utils/history';
 import { useMediaQuery } from '../hooks/useMediaQuery';
+import { PWAInstallButton } from './PWAInstallButton';
+import { PWAInstallPrompt } from './PWAInstallPrompt';
+import { OfflineIndicator } from './OfflineIndicator';
 
 const DownloadHistory = React.lazy(() =>
   import('./DownloadHistory').then((m) => ({ default: m.DownloadHistory }))
@@ -144,6 +147,8 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
               <span>{page.ctaLabel}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
+
+            <PWAInstallButton compactMobile />
 
             <button
               type="button"
@@ -493,6 +498,9 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
       <Footer onOpenLegal={(type) => setLegalModalType(type)} />
 
       {!isDesktop && <StickyBottomAd mountDelayMs={650} />}
+
+      <PWAInstallPrompt delayMs={8000} />
+      <OfflineIndicator />
 
       {isHistoryOpen && (
         <React.Suspense fallback={null}>

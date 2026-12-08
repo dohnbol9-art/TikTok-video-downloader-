@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useTheme } from '../context/ThemeContext';
 import { Sun, Moon, Menu, X, History } from 'lucide-react';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface HeaderProps {
   onOpenHistory: () => void;
@@ -79,8 +80,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenHistory, historyCount }) =
           </button>
         </nav>
 
-        {/* Zone 3: 1-2 primary actions */}
+        {/* Zone 3: Primary actions */}
         <div className="flex items-center gap-1.5">
+          {/* App Install Button (Hidden when running as installed PWA) */}
+          <PWAInstallButton />
+
           {/* History Button */}
           <button
             type="button"

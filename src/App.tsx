@@ -32,6 +32,8 @@ import {
 import { findLandingPageByPath, normalizePathname } from './seo/landingPages';
 import { CONSOLIDATED_REDIRECTS } from './seo/navigationLinks';
 import { useMediaQuery } from './hooks/useMediaQuery';
+import { PWAInstallPrompt } from './components/PWAInstallPrompt';
+import { OfflineIndicator } from './components/OfflineIndicator';
 
 // Dynamic component code splitting
 const DownloadHistory = React.lazy(() =>
@@ -232,6 +234,10 @@ export default function App() {
 
         {/* 13. Mobile Floating Sticky Ad Bar (320x50, dismissible) */}
         {!isDesktop && <StickyBottomAd mountDelayMs={650} />}
+
+        {/* 14. Timed PWA App Install Popup & Offline Indicator */}
+        <PWAInstallPrompt delayMs={8000} />
+        <OfflineIndicator />
 
         {/* Modals & Overlays - Lazy loaded on user interaction */}
         {isHistoryOpen && (

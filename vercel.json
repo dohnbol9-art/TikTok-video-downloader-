@@ -24,6 +24,20 @@
         { "key": "Content-Type", "value": "application/rss+xml; charset=utf-8" },
         { "key": "Cache-Control", "value": "public, max-age=3600" }
       ]
+    },
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Content-Type", "value": "application/javascript; charset=utf-8" },
+        { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate" }
+      ]
+    },
+    {
+      "source": "/site.webmanifest",
+      "headers": [
+        { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
+        { "key": "Cache-Control", "value": "public, max-age=3600" }
+      ]
     }
   ],
   "redirects": [
@@ -48,7 +62,7 @@
   ],
   "rewrites": [
     {
-      "source": "/((?!api/|assets/|sitemap\\.xml|feed\\.xml|robots\\.txt|a7f4c92e81b04d6f93e2a5c871d4b90e\\.txt|favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png|icon-.*\\.png|icon-.*\\.webp|site\\.webmanifest|googled91a354348873e1b\\.html|quicktok-tiktok-downloader-preview\\.jpg).*)",
+      "source": "/((?!api/|assets/|sitemap\\.xml|feed\\.xml|robots\\.txt|a7f4c92e81b04d6f93e2a5c871d4b90e\\.txt|sw\\.js|dev-sw\\.js|workbox-.*\\.js|registerSW\\.js|favicon\\.ico|favicon\\.svg|favicon-.*\\.png|apple-touch-icon\\.png|icon-.*\\.png|icon-.*\\.webp|pwa-.*\\.png|site\\.webmanifest|manifest\\.webmanifest|googled91a354348873e1b\\.html|quicktok-tiktok-downloader-preview\\.jpg).*)",
       "destination": "/index.html"
     }
   ]
