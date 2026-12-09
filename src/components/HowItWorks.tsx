@@ -26,7 +26,7 @@ export const HowItWorks: React.FC = () => {
   return (
     <section id="how-it-works" className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="text-center">
-        <span className="text-[10px] font-bold tracking-wider text-rose-500 uppercase dark:text-rose-400">
+        <span className="text-[10px] font-bold tracking-wider text-rose-600 uppercase dark:text-rose-400">
           Simple 3-Step Process
         </span>
         <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
@@ -65,7 +65,7 @@ export const HowItWorks: React.FC = () => {
               </div>
 
               <div className="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800">
-                <span className="text-xs font-medium text-rose-500 dark:text-rose-400">
+                <span className="text-xs font-medium text-rose-600 dark:text-rose-400">
                   Step {step.num} of 03
                 </span>
               </div>

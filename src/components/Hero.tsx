@@ -11,7 +11,7 @@ export const Hero: React.FC = () => {
 
       <div className="mx-auto max-w-4xl px-4 text-center sm:px-6">
         {/* Editorial kicker */}
-        <div className="mb-2 text-[10px] font-bold tracking-wider text-rose-500 uppercase dark:text-rose-400">
+        <div className="mb-2 text-[10px] font-bold tracking-wider text-rose-600 uppercase dark:text-rose-400">
           Fast & Reliable Online Tool
         </div>
 

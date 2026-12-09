@@ -33,7 +33,7 @@ export const Features: React.FC = () => {
   return (
     <section id="features" className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <div className="text-center">
-        <span className="text-[10px] font-bold tracking-wider text-rose-500 uppercase dark:text-rose-400">
+        <span className="text-[10px] font-bold tracking-wider text-rose-600 uppercase dark:text-rose-400">
           Engineered for Speed
         </span>
         <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">

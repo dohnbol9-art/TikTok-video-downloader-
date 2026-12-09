@@ -55,7 +55,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section id="faq" className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
       <div className="text-center">
-        <span className="text-[10px] font-bold tracking-wider text-rose-500 uppercase dark:text-rose-400">
+        <span className="text-[10px] font-bold tracking-wider text-rose-600 uppercase dark:text-rose-400">
           Got Questions?
         </span>
         <h2 className="mt-1 text-lg font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">

@@ -29,7 +29,7 @@ import {
   deleteHistoryItem,
   clearDownloadHistory,
 } from './utils/history';
-import { findLandingPageByPath, normalizePathname } from './seo/landingPages';
+import { isKnownLandingPath, normalizePathname } from './seo/routeMatcher';
 import { CONSOLIDATED_REDIRECTS } from './seo/navigationLinks';
 import { useMediaQuery } from './hooks/useMediaQuery';
 import { PWAInstallPrompt } from './components/PWAInstallPrompt';
@@ -50,7 +50,7 @@ export default function App() {
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '/';
   const normalizedPath = normalizePathname(pathname);
   const consolidatedTarget = CONSOLIDATED_REDIRECTS[normalizedPath];
-  const matchedLandingPage = findLandingPageByPath(pathname);
+  const matchedLandingPage = isKnownLandingPath(pathname);
   const isHomePath = normalizedPath === '/' || normalizedPath === '/index.html';
 
   const [history, setHistory] = useState<HistoryItem[]>([]);
@@ -184,9 +184,9 @@ export default function App() {
           {/* 3. Primary Post-Download Ad (Highest visibility below the tool) */}
           <div className="my-6">
             {isDesktop ? (
-              <Banner728x90Ad loading="eager" mountDelayMs={0} />
+              <Banner728x90Ad loading="eager" mountDelayMs={150} />
             ) : (
-              <Banner320x50Ad loading="eager" mountDelayMs={0} />
+              <Banner320x50Ad loading="eager" mountDelayMs={150} />
             )}
           </div>
 

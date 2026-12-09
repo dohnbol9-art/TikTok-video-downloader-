@@ -2,13 +2,16 @@ import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Download, X, Smartphone } from 'lucide-react';
 import { usePWAInstall, OPEN_PWA_PROMPT_EVENT } from '../hooks/usePWAInstall';
 import { trackAnalyticsEvent } from '../utils/analytics';
+import { getDownloaderI18n } from '../seo/downloaderI18n';
 
 interface PWAInstallPromptProps {
   /** Delay before automatically showing the Download App popup after visiting (default: 3000ms) */
   delayMs?: number;
+  lang?: string;
 }
 
-export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 3000 }) => {
+export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 3000, lang = 'en' }) => {
+  const t = getDownloaderI18n(lang);
   const { isInstallable, isInstalled, isInIframe, isDismissed, install, dismissPopup } =
     usePWAInstall();
   const [isOpen, setIsOpen] = useState(false);
@@ -124,36 +127,41 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 30
           type="button"
           onClick={handleClose}
           aria-label="Close download app popup"
-          className="absolute top-2.5 right-2.5 flex h-9 w-9 min-h-[36px] min-w-[36px] items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-[#222730] dark:hover:text-white"
+          className="absolute top-2.5 right-2.5 flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-[#222730] dark:hover:text-white"
         >
           <X className="h-4 w-4" aria-hidden="true" />
         </button>
 
         {/* Header Row with App Icon */}
         <div className="flex items-start gap-3 pr-8">
-          <img
-            src="/icon-192x192.png"
-            alt="QuickTok App Icon"
-            width={48}
-            height={48}
-            className="h-12 w-12 shrink-0 rounded-xl border border-slate-200/70 object-cover shadow-sm dark:border-slate-700"
-          />
+          <picture>
+            <source srcSet="/icon-64x64.webp" type="image/webp" />
+            <img
+              src="/icon-64x64.png"
+              alt="QuickTok App Icon"
+              width={48}
+              height={48}
+              loading="lazy"
+              decoding="async"
+              className="h-12 w-12 shrink-0 rounded-xl border border-slate-200/70 object-cover shadow-sm dark:border-slate-700"
+            />
+          </picture>
           <div className="min-w-0">
             <div className="inline-flex items-center gap-1 text-[11px] font-bold tracking-wide text-rose-600 uppercase dark:text-rose-400">
               <Smartphone className="h-3 w-3" aria-hidden="true" />
               <span>QuickTok App</span>
             </div>
-            <h3
+            <h2
               id="pwa-install-title"
               className="mt-0.5 text-sm font-extrabold text-slate-900 sm:text-base dark:text-white"
             >
-              Download QuickTok App
-            </h3>
+              {t.appPromptTitle}
+            </h2>
             <p
               id="pwa-install-desc"
               className="mt-1 text-xs leading-relaxed text-slate-600 dark:text-[#b8bec9]"
             >
-              Install QuickTok in one click for fast HD video and MP3 downloads.
+              {t.appPromptDesc}
             </p>
           </div>
         </div>
@@ -167,14 +175,14 @@ export const PWAInstallPrompt: React.FC<PWAInstallPromptProps> = ({ delayMs = 30
             className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-colors hover:bg-rose-700 disabled:opacity-60"
           >
             <Download className="h-4 w-4" aria-hidden="true" />
-            <span>{isInstalling ? 'Installing...' : 'Download App'}</span>
+            <span>{isInstalling ? t.appPromptInstalling : t.appPromptCta}</span>
           </button>
           <button
             type="button"
             onClick={handleClose}
             className="min-h-[44px] rounded-xl border border-slate-200 px-3.5 py-2.5 text-xs font-semibold text-slate-700 transition-colors hover:bg-slate-100 dark:border-[#2a303b] dark:text-slate-200 dark:hover:bg-[#1e232b]"
           >
-            Not now
+            {t.appPromptLater}
           </button>
         </div>
 

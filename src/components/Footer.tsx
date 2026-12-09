@@ -10,9 +10,9 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
     <footer className="mt-20 border-t border-slate-200/80 bg-white dark:border-[#252a33] dark:bg-[#101217]">
       
       {/* Responsible Use Notice Banner */}
-      <div className="border-b border-slate-100 bg-slate-50/50 py-3 text-center text-xs text-slate-500 dark:border-[#252a33] dark:bg-[#0b0d10] dark:text-[#b8bec9]">
+      <div className="border-b border-slate-100 bg-slate-50/50 py-3 text-center text-xs text-slate-600 dark:border-[#252a33] dark:bg-[#0b0d10] dark:text-[#b8bec9]">
         <div className="mx-auto max-w-4xl px-4">
-          <span className="font-semibold text-slate-700 dark:text-white">Responsible Use:</span> Only download content when you have the right or permission to do so. Respect copyright, platform terms, and applicable laws.
+          <span className="font-semibold text-slate-800 dark:text-white">Responsible Use:</span> Only download content when you have the right or permission to do so. Respect copyright, platform terms, and applicable laws.
         </div>
       </div>
 
@@ -34,57 +34,61 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
                 />
               </picture>
               <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                Quick<span className="text-rose-500">Tok</span>
+                Quick<span className="text-rose-600 dark:text-rose-400">Tok</span>
               </span>
             </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-[#b8bec9]">
+            <p className="mt-1 text-xs text-slate-600 dark:text-[#b8bec9]">
               Fast & Simple TikTok Video Downloads
             </p>
           </div>
 
           {/* Links */}
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-slate-600 dark:text-[#b8bec9]">
-            <a href="/#downloader" className="hover:text-rose-500">Downloader</a>
-            <a href="/#how-it-works" className="hover:text-rose-500">How It Works</a>
-            <a href="/#features" className="hover:text-rose-500">Features</a>
-            <a href="/#faq" className="hover:text-rose-500">FAQ</a>
-            <a href="/#about" className="hover:text-rose-500">About</a>
+          <nav aria-label="Footer Navigation" className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs font-medium text-slate-700 dark:text-[#b8bec9]">
+            <a href="/#downloader" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1 hover:text-rose-600 dark:hover:text-rose-400">Downloader</a>
+            <a href="/#how-it-works" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1 hover:text-rose-600 dark:hover:text-rose-400">How It Works</a>
+            <a href="/#features" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1 hover:text-rose-600 dark:hover:text-rose-400">Features</a>
+            <a href="/#faq" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1 hover:text-rose-600 dark:hover:text-rose-400">FAQ</a>
+            <a href="/#about" className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1 hover:text-rose-600 dark:hover:text-rose-400">About</a>
             <button
               type="button"
               onClick={() => onOpenLegal('terms')}
-              className="hover:text-rose-500"
+              className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1 hover:text-rose-600 dark:hover:text-rose-400"
             >
               Terms of Service
             </button>
             <button
               type="button"
               onClick={() => onOpenLegal('privacy')}
-              className="hover:text-rose-500"
+              className="inline-flex min-h-[36px] items-center rounded-md px-2 py-1 hover:text-rose-600 dark:hover:text-rose-400"
             >
               Privacy Policy
             </button>
-          </div>
+          </nav>
         </div>
 
         {/* Crawlable SEO Guides & International Language Links */}
-        <div className="mt-6 border-t border-slate-100 pt-5 space-y-2.5 text-[11px] text-slate-500 dark:border-slate-800 dark:text-[#b8bec9]">
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-start">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Guides:</span>
+        <div className="mt-6 border-t border-slate-100 pt-5 space-y-2 text-[11px] text-slate-600 dark:border-slate-800 dark:text-[#b8bec9]">
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start">
+            <span className="px-1 font-semibold text-slate-800 dark:text-slate-200">Guides:</span>
             {ENGLISH_GUIDE_LINKS.map((link, idx) => (
-              <a key={`${link.label}-${idx}`} href={link.href} className="hover:text-rose-500">
+              <a
+                key={`${link.label}-${idx}`}
+                href={link.href}
+                className="inline-flex min-h-[36px] items-center rounded-md px-1.5 py-1 hover:text-rose-600 dark:hover:text-rose-400"
+              >
                 {link.label}
               </a>
             ))}
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 sm:justify-start">
-            <span className="font-semibold text-slate-700 dark:text-slate-300">Languages:</span>
-            <a href="/" hrefLang="en" className="hover:text-rose-500">English</a>
+          <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 sm:justify-start">
+            <span className="px-1 font-semibold text-slate-800 dark:text-slate-200">Languages:</span>
+            <a href="/" hrefLang="en" className="inline-flex min-h-[36px] items-center rounded-md px-1.5 py-1 hover:text-rose-600 dark:hover:text-rose-400">English</a>
             {INTL_LINKS.map((link, idx) => (
               <a
                 key={`${link.label}-${idx}`}
                 href={link.href}
                 hrefLang={link.href.replace(/[/#]/g, '')}
-                className="hover:text-rose-500"
+                className="inline-flex min-h-[36px] items-center rounded-md px-1.5 py-1 hover:text-rose-600 dark:hover:text-rose-400"
               >
                 {link.label}
               </a>
@@ -92,7 +96,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegal }) => {
           </div>
         </div>
 
-        <div className="mt-6 border-t border-slate-100 pt-6 text-center text-xs text-slate-600 dark:border-slate-800 dark:text-slate-400">
+        <div className="mt-6 border-t border-slate-100 pt-6 text-center text-xs text-slate-600 dark:border-slate-800 dark:text-slate-300">
           <p>
             &copy; {new Date().getFullYear()} QuickTok. QuickTok is an independent web utility and is not affiliated, endorsed, or partnered with TikTok Inc. or ByteDance Ltd.
           </p>

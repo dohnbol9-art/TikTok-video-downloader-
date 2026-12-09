@@ -37,7 +37,7 @@ export const Header: React.FC<HeaderProps> = ({ onOpenHistory, historyCount }) =
             />
           </picture>
           <span className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-            Quick<span className="text-rose-500">Tok</span>
+            Quick<span className="text-rose-600 dark:text-rose-400">Tok</span>
           </span>
         </a>
 
@@ -46,35 +46,35 @@ export const Header: React.FC<HeaderProps> = ({ onOpenHistory, historyCount }) =
           <button
             type="button"
             onClick={() => scrollTo('downloader')}
-            className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
+            className="text-xs font-semibold text-slate-700 transition-colors hover:text-rose-600 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             Downloader
           </button>
           <button
             type="button"
             onClick={() => scrollTo('how-it-works')}
-            className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
+            className="text-xs font-semibold text-slate-700 transition-colors hover:text-rose-600 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             How It Works
           </button>
           <button
             type="button"
             onClick={() => scrollTo('features')}
-            className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
+            className="text-xs font-semibold text-slate-700 transition-colors hover:text-rose-600 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             Features
           </button>
           <button
             type="button"
             onClick={() => scrollTo('faq')}
-            className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
+            className="text-xs font-semibold text-slate-700 transition-colors hover:text-rose-600 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             FAQ
           </button>
           <button
             type="button"
             onClick={() => scrollTo('about')}
-            className="text-xs font-semibold text-slate-600 transition-colors hover:text-rose-500 dark:text-[#b8bec9] dark:hover:text-rose-400"
+            className="text-xs font-semibold text-slate-700 transition-colors hover:text-rose-600 dark:text-[#b8bec9] dark:hover:text-rose-400"
           >
             About
           </button>

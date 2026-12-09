@@ -33,10 +33,10 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 p-4 sm:p-5 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
               Download History
-            </h3>
-            <span className="text-xs text-slate-500 dark:text-slate-400">
+            </h2>
+            <span className="text-xs text-slate-600 dark:text-slate-300">
               ({history.length} {history.length === 1 ? 'item' : 'items'})
             </span>
           </div>
@@ -46,7 +46,7 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
               <button
                 type="button"
                 onClick={onClearAll}
-                className="flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950"
+                className="flex min-h-[36px] items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium text-rose-600 hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-950"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Clear All</span>
@@ -57,7 +57,7 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
               type="button"
               onClick={onClose}
               aria-label="Close download history modal"
-              className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+              className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
             >
               <X className="h-4 w-4" />
             </button>
@@ -67,10 +67,10 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
         {/* Content list */}
         <div className="flex-1 overflow-y-auto p-4 sm:p-5">
           {history.length === 0 ? (
-            <div className="flex flex-col items-center justify-center py-12 text-center text-slate-500 dark:text-slate-400">
-              <Clock className="h-10 w-10 stroke-1 text-slate-400" />
+            <div className="flex flex-col items-center justify-center py-12 text-center text-slate-600 dark:text-slate-300">
+              <Clock className="h-10 w-10 stroke-1 text-slate-500 dark:text-slate-400" />
               <p className="mt-3 text-sm font-medium">No download history yet</p>
-              <p className="mt-1 text-xs text-slate-400">
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                 Downloaded items are stored locally in your browser only.
               </p>
             </div>
@@ -123,7 +123,7 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
                       rel="noopener noreferrer"
                       title="Open original video"
                       aria-label={`Open original video: ${item.title || item.url}`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-200 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+                      className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                     </a>
@@ -132,7 +132,7 @@ export const DownloadHistory: React.FC<DownloadHistoryProps> = ({
                       onClick={() => onDeleteItem(item.id)}
                       title="Delete from history"
                       aria-label={`Delete ${item.title || 'video'} from download history`}
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-rose-100 hover:text-rose-600 dark:text-slate-400 dark:hover:bg-rose-950 dark:hover:text-rose-400"
+                      className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 hover:bg-rose-100 hover:text-rose-700 dark:text-slate-300 dark:hover:bg-rose-950 dark:hover:text-rose-400"
                     >
                       <Trash2 className="h-3.5 w-3.5" />
                     </button>

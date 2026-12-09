@@ -19,9 +19,11 @@ import {
 } from 'lucide-react';
 import { getApiEndpoint } from '../config';
 import { trackAnalyticsEvent } from '../utils/analytics';
+import { getDownloaderI18n } from '../seo/downloaderI18n';
 
 interface VideoResultCardProps {
   metadata: VideoMetadata;
+  lang?: string;
   onDownloadComplete: (format: string) => void;
 }
 
@@ -31,8 +33,10 @@ export interface VideoResultCardRef {
 
 export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardProps>(({
   metadata,
+  lang = 'en',
   onDownloadComplete,
 }, ref) => {
+  const t = getDownloaderI18n(lang);
   const [activeDownloadId, setActiveDownloadId] = useState<string | null>(null);
   const [downloadState, setDownloadState] = useState<DownloadProgressState>('idle');
   const [downloadPercent, setDownloadPercent] = useState<number>(0);
@@ -428,7 +432,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
               <span className="font-bold text-slate-900 dark:text-white">
                 {metadata.author.nickname || metadata.author.username}
               </span>
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-slate-600 dark:text-slate-300">
                 @{metadata.author.username}
               </span>
             </div>
@@ -442,20 +446,20 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
           {/* Formats and Download Buttons */}
           <div className="space-y-2 pt-2 border-t border-slate-50 dark:border-slate-800/50">
             <div className="flex items-center justify-between">
-              <span className="flex items-center gap-1 text-[9px] font-bold text-slate-400 uppercase tracking-wider">
-                <Sparkles className="h-2.5 w-2.5 text-rose-500" />
-                <span>Media Formats</span>
+              <span className="flex items-center gap-1 text-[9px] font-bold text-slate-600 dark:text-slate-300 uppercase tracking-wider">
+                <Sparkles className="h-2.5 w-2.5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
+                <span>{t.mediaFormats}</span>
               </span>
               <button
                 type="button"
                 onClick={() => setShowPhoneGuide((prev) => !prev)}
-                aria-label="Toggle phone gallery save guide"
+                aria-label={t.galleryGuide}
                 aria-expanded={showPhoneGuide}
-                className="inline-flex min-h-[32px] items-center gap-1 text-[10px] sm:text-xs font-bold text-rose-500 hover:text-rose-600 px-1.5 py-0.5 rounded"
+                className="inline-flex min-h-[36px] items-center gap-1 text-[10px] sm:text-xs font-bold text-rose-600 hover:text-rose-700 dark:text-rose-400 px-2 py-1 rounded"
               >
-                <Smartphone className="h-3 w-3" />
-                <span>Gallery Guide</span>
-                <ChevronDown className={`h-3 w-3 transition-transform ${showPhoneGuide ? 'rotate-180' : ''}`} />
+                <Smartphone className="h-3 w-3" aria-hidden="true" />
+                <span>{t.galleryGuide}</span>
+                <ChevronDown className={`h-3 w-3 transition-transform ${showPhoneGuide ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
             </div>
 
@@ -542,8 +546,8 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                           type="button"
                           onClick={() => startDownload(format.id, format.downloadUrl, format.format.toLowerCase())}
                           disabled={isDownloading}
-                          aria-label={`Download ${format.quality} ${format.format}`}
-                          className={`flex items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold shadow-xs transition-all ${
+                          aria-label={`${t.downloadBtn} ${format.quality} ${format.format}`}
+                          className={`flex min-h-[44px] items-center gap-1.5 rounded-lg px-4 py-2.5 text-xs font-bold shadow-xs transition-all ${
                             isHD
                               ? 'bg-rose-600 text-white hover:bg-rose-700 shadow-rose-500/25 ring-2 ring-rose-500/20'
                               : 'bg-slate-900 text-white hover:bg-slate-800 dark:bg-slate-100 dark:text-slate-900 dark:hover:bg-slate-200'
@@ -551,13 +555,13 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                         >
                           {isDownloading ? (
                             <>
-                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                              <span>{downloadPercent > 0 ? `${downloadPercent}%` : 'Saving...'}</span>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                              <span>{downloadPercent > 0 ? `${downloadPercent}%` : t.savingBtn}</span>
                             </>
                           ) : (
                             <>
-                              <Download className="h-3.5 w-3.5" />
-                              <span>Download</span>
+                              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{t.downloadBtn}</span>
                             </>
                           )}
                         </button>
@@ -571,15 +575,15 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                   <div className="sm:col-span-2 rounded-xl border border-rose-300 bg-gradient-to-r from-rose-500/10 via-rose-500/5 to-amber-500/10 p-3.5 dark:border-rose-900 dark:from-[#15181d] dark:to-[#0b0d10]">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-500 text-white">
-                          <Smartphone className="h-5 w-5" />
+                        <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-rose-600 text-white">
+                          <Smartphone className="h-5 w-5" aria-hidden="true" />
                         </div>
                         <div>
                           <p className="text-xs font-bold text-slate-900 dark:text-white">
-                            Save Directly into Phone Photos / Gallery
+                            {t.saveToGalleryHeading}
                           </p>
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                            Opens native iOS/Android sheet with 1-tap &quot;Save Video&quot;
+                          <p className="text-[11px] text-slate-600 dark:text-slate-300">
+                            {t.saveToGalleryDesc}
                           </p>
                         </div>
                       </div>
@@ -589,18 +593,18 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                           type="button"
                           onClick={() => saveToPhoneGallery(primaryVideoFormat.downloadUrl)}
                           disabled={isSharing}
-                          aria-label="Save video directly to phone photos or gallery"
-                          className="flex items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-rose-700 disabled:opacity-75"
+                          aria-label={t.saveToGalleryBtn}
+                          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-lg bg-rose-600 px-4 py-2.5 text-xs font-bold text-white shadow-sm transition-all hover:bg-rose-700 disabled:opacity-75"
                         >
                           {isSharing ? (
                             <>
-                              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                              <span>{downloadPercent > 0 ? `${downloadPercent}%` : 'Preparing Video...'}</span>
+                              <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+                              <span>{downloadPercent > 0 ? `${downloadPercent}%` : t.preparingVideo}</span>
                             </>
                           ) : (
                             <>
-                              <Share2 className="h-3.5 w-3.5" />
-                              <span>Save to Phone Gallery</span>
+                              <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{t.saveToGalleryBtn}</span>
                             </>
                           )}
                         </button>
@@ -613,9 +617,9 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                             rel="noopener noreferrer"
                             title="Direct stream link"
                             aria-label="Open direct media stream in new window"
-                            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
+                            className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                           >
-                            <ExternalLink className="h-3.5 w-3.5" />
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         )}
                       </div>
@@ -639,13 +643,13 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
             {showPhoneGuide && (
               <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs text-slate-700 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-300 space-y-2.5">
                 <p className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <Smartphone className="h-4 w-4 text-rose-500" />
-                  How to Save the Video in Your Phone Gallery:
+                  <Smartphone className="h-4 w-4 text-rose-600 dark:text-rose-400" aria-hidden="true" />
+                  {t.howToSaveGallery}
                 </p>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[11px] leading-relaxed">
                   <div className="rounded-lg bg-white p-3 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
-                    <p className="font-bold text-slate-900 dark:text-white">📱 iPhone / iPad (Safari):</p>
+                    <p className="font-bold text-slate-900 dark:text-white">{t.iosTitle}</p>
                     <ol className="mt-1.5 list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-400">
                       <li>
                         Tap <strong>Save to Phone Gallery</strong> (or Download).
@@ -660,7 +664,7 @@ export const VideoResultCard = forwardRef<VideoResultCardRef, VideoResultCardPro
                   </div>
 
                   <div className="rounded-lg bg-white p-3 border border-slate-200 dark:bg-slate-900 dark:border-slate-800">
-                    <p className="font-bold text-slate-900 dark:text-white">🤖 Android (Chrome / Samsung):</p>
+                    <p className="font-bold text-slate-900 dark:text-white">{t.androidTitle}</p>
                     <ol className="mt-1.5 list-decimal list-inside space-y-1 text-slate-600 dark:text-slate-400">
                       <li>
                         Tap <strong>Download</strong> or <strong>Save to Phone Gallery</strong>.

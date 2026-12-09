@@ -203,8 +203,8 @@ export const SeoContentSection: React.FC = () => {
                 <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                   Worldwide User Guide & International Support
                 </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Select your preferred language for instant localized instructions
+                <p className="text-xs text-slate-600 dark:text-slate-300">
+                  Select your preferred language for localized instructions or open a dedicated country edition
                 </p>
               </div>
             </div>
@@ -221,13 +221,13 @@ export const SeoContentSection: React.FC = () => {
                     role="tab"
                     aria-selected={isActive}
                     aria-controls="language-guide-panel"
-                    className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold transition-all ${
+                    className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold transition-all ${
                       isActive
                         ? 'bg-rose-600 text-white shadow-sm ring-2 ring-rose-500/20'
-                        : 'bg-white/80 text-slate-700 hover:bg-white hover:text-slate-950 dark:bg-slate-800/80 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white'
+                        : 'bg-white/90 text-slate-700 hover:bg-white hover:text-slate-950 dark:bg-slate-800/80 dark:text-slate-200 dark:hover:bg-slate-800 dark:hover:text-white'
                     }`}
                   >
-                    <span>{lang.flag}</span>
+                    <span aria-hidden="true">{lang.flag}</span>
                     <span>{lang.name}</span>
                   </button>
                 );
@@ -237,8 +237,8 @@ export const SeoContentSection: React.FC = () => {
 
           {/* Active Localized Content Box */}
           <div id="language-guide-panel" role="tabpanel" aria-label="Selected Language Guide" className="rounded-xl border border-slate-200/80 bg-white p-5 shadow-xs dark:border-slate-800 dark:bg-[#12151a]">
-            <div className="flex items-start justify-between gap-4">
-              <div>
+            <div className="flex flex-wrap items-start justify-between gap-4">
+              <div className="flex-1 min-w-[220px]">
                 <h4 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
                   {activeGuide.title}
                 </h4>
@@ -246,7 +246,19 @@ export const SeoContentSection: React.FC = () => {
                   {activeGuide.subtitle}
                 </p>
               </div>
-              <span className="shrink-0 text-2xl">{activeGuide.flag}</span>
+              <div className="flex items-center gap-3 shrink-0">
+                {activeGuide.code !== 'en' && (
+                  <a
+                    href={`/${activeGuide.code}/`}
+                    hrefLang={activeGuide.code}
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg bg-rose-600 px-3 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-rose-700"
+                  >
+                    <span>{activeGuide.name}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </a>
+                )}
+                <span className="text-2xl" aria-hidden="true">{activeGuide.flag}</span>
+              </div>
             </div>
 
             <div className="mt-5 grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -255,7 +267,7 @@ export const SeoContentSection: React.FC = () => {
                   key={idx}
                   className="flex items-start gap-3 rounded-lg border border-slate-100 bg-slate-50/70 p-3.5 dark:border-slate-800/60 dark:bg-[#171a21]"
                 >
-                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-500 text-[11px] font-bold text-white">
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-rose-600 text-[11px] font-bold text-white">
                     {idx + 1}
                   </span>
                   <p className="text-xs text-slate-700 dark:text-slate-300 leading-snug">
@@ -267,11 +279,11 @@ export const SeoContentSection: React.FC = () => {
 
             {/* Keyword tags for search indexing */}
             <div className="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/60 flex flex-wrap items-center gap-1.5 text-[11px]">
-              <span className="font-semibold text-slate-500 dark:text-slate-400">Top searches:</span>
+              <span className="font-semibold text-slate-600 dark:text-slate-300">Top searches:</span>
               {activeGuide.keywords.map((kw, i) => (
                 <span
                   key={i}
-                  className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                  className="rounded-md bg-slate-100 px-2 py-0.5 text-slate-700 dark:bg-slate-800 dark:text-slate-200"
                 >
                   {kw}
                 </span>
@@ -331,10 +343,10 @@ export const SeoContentSection: React.FC = () => {
             </div>
             <div>
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
-                100% Free & Unlimited Usage
+                Free Online Access Without Registration
               </h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-[#b8bec9] leading-relaxed">
-                No credit cards, no login, and no subscriptions. QuickTok is completely free forever with no daily download caps, intrusive software requirements, or account restrictions.
+                No credit cards, no login, and no paid subscriptions. QuickTok runs free directly in your browser with no arbitrary account restrictions or extra software requirements.
               </p>
             </div>
           </div>
@@ -345,10 +357,10 @@ export const SeoContentSection: React.FC = () => {
         <div className="mb-12 border-t border-slate-100 pt-10 dark:border-slate-800">
           <div className="text-center max-w-xl mx-auto mb-8">
             <h3 className="text-lg sm:text-2xl font-bold text-slate-900 dark:text-white">
-              Why QuickTok Outperforms Other TikTok Downloaders
+              How QuickTok Compares to Typical Video Downloaders
             </h3>
-            <p className="mt-1 text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-              Honest technical comparison of resolution, formats, and privacy standards
+            <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              Clear overview of resolution options, supported formats, and privacy standards
             </p>
           </div>
 
@@ -358,51 +370,51 @@ export const SeoContentSection: React.FC = () => {
                 <tr>
                   <th className="p-3.5 sm:p-4 font-bold">Feature</th>
                   <th className="p-3.5 sm:p-4 font-bold text-rose-600 dark:text-rose-400">QuickTok Downloader</th>
-                  <th className="p-3.5 sm:p-4 font-bold text-slate-500">Standard Downloaders</th>
+                  <th className="p-3.5 sm:p-4 font-bold text-slate-700 dark:text-slate-300">Standard Downloaders</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800/80">
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                  <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Maximum Video Resolution</td>
+                  <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Source Video Resolution</td>
                   <td className="p-3.5 sm:p-4 font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-emerald-500" /> Full HD 1080p Original
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Up to Full HD 1080p (when provided)
                   </td>
-                  <td className="p-3.5 sm:p-4 text-slate-500">Often limited to 720p or 480p</td>
+                  <td className="p-3.5 sm:p-4 text-slate-600 dark:text-slate-300">Often limited to 720p or 480p</td>
                 </tr>
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                  <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Watermark Removal Quality</td>
+                  <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Watermark Handling</td>
                   <td className="p-3.5 sm:p-4 font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-emerald-500" /> 100% Clean HD Stream
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Clean Upstream MP4 Stream
                   </td>
-                  <td className="p-3.5 sm:p-4 text-slate-500">Often blurs or crops edges</td>
+                  <td className="p-3.5 sm:p-4 text-slate-600 dark:text-slate-300">Often blurs or crops edges</td>
                 </tr>
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
                   <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">MP3 Music Audio Extraction</td>
                   <td className="p-3.5 sm:p-4 font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-emerald-500" /> Original Quality MP3 Audio
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Original Audio Track (when available)
                   </td>
-                  <td className="p-3.5 sm:p-4 text-slate-500">Not supported or low bitrate</td>
+                  <td className="p-3.5 sm:p-4 text-slate-600 dark:text-slate-300">Not supported or low bitrate</td>
                 </tr>
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
                   <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Mobile Device Support</td>
                   <td className="p-3.5 sm:p-4 font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-emerald-500" /> iOS (Safari) + Android Chrome
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> iOS (Safari) + Android Chrome
                   </td>
-                  <td className="p-3.5 sm:p-4 text-slate-500">Often forces app installs</td>
+                  <td className="p-3.5 sm:p-4 text-slate-600 dark:text-slate-300">Often forces app installs</td>
                 </tr>
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                  <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Download Limits & Pricing</td>
+                  <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Access & Pricing</td>
                   <td className="p-3.5 sm:p-4 font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-emerald-500" /> 100% Free & Unlimited
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> Free Browser Access
                   </td>
-                  <td className="p-3.5 sm:p-4 text-slate-500">Daily caps or paid tiers</td>
+                  <td className="p-3.5 sm:p-4 text-slate-600 dark:text-slate-300">Daily caps or paid tiers</td>
                 </tr>
                 <tr className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
                   <td className="p-3.5 sm:p-4 font-medium text-slate-900 dark:text-white">Registration & Account</td>
                   <td className="p-3.5 sm:p-4 font-semibold text-rose-600 dark:text-rose-400 flex items-center gap-1.5">
-                    <Check className="h-4 w-4 text-emerald-500" /> No signup required
+                    <Check className="h-4 w-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" /> No signup required
                   </td>
-                  <td className="p-3.5 sm:p-4 text-slate-500">Requires login or email</td>
+                  <td className="p-3.5 sm:p-4 text-slate-600 dark:text-slate-300">Requires login or email</td>
                 </tr>
               </tbody>
             </table>
@@ -419,30 +431,30 @@ export const SeoContentSection: React.FC = () => {
             
             <div className="rounded-2xl border border-slate-200/70 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-[#0b0d10]">
               <div className="flex items-center gap-3 mb-3">
-                <Smartphone className="h-5 w-5 text-rose-500" />
+                <Smartphone className="h-5 w-5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                 <h4 className="font-bold text-slate-900 dark:text-white text-sm">iPhone & iPad (iOS 13+)</h4>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Open Safari, paste the TikTok link into QuickTok, and tap Download. Safari will automatically prompt you to save the file. Open your Files app or tap Share &gt; Save Video to move it straight to your Photos Gallery.
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200/70 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-[#0b0d10]">
               <div className="flex items-center gap-3 mb-3">
-                <Smartphone className="h-5 w-5 text-rose-500" />
+                <Smartphone className="h-5 w-5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                 <h4 className="font-bold text-slate-900 dark:text-white text-sm">Android Smartphones</h4>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Compatible with Google Chrome, Samsung Internet, and Firefox. Paste the TikTok URL, click Download, and your MP4 video or MP3 audio file will instantly be saved in your Downloads folder and Gallery.
               </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200/70 bg-slate-50/50 p-5 dark:border-slate-800 dark:bg-[#0b0d10]">
               <div className="flex items-center gap-3 mb-3">
-                <Monitor className="h-5 w-5 text-rose-500" />
+                <Monitor className="h-5 w-5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                 <h4 className="font-bold text-slate-900 dark:text-white text-sm">PC, Mac & Chromebook</h4>
               </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Works in all desktop web browsers (Chrome, Edge, Safari, Brave, Opera). Simply copy any desktop TikTok link (tiktok.com/@username/video/id) and save high-speed MP4 files directly to your computer.
               </p>
             </div>
@@ -452,32 +464,32 @@ export const SeoContentSection: React.FC = () => {
 
         {/* 6. Benefits Checklist */}
         <div className="mt-10 rounded-2xl bg-rose-50/70 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40 p-6">
-          <h4 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
+          <h3 className="text-sm font-bold text-slate-900 dark:text-white mb-3">
             Why Creators & Viewers Worldwide Choose QuickTok Video Downloader:
-          </h4>
+          </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-slate-700 dark:text-[#b8bec9]">
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0" />
-              <span>No watermark on Full HD 1080p MP4 videos</span>
+              <CheckCircle2 className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true" />
+              <span>Clean HD 1080p MP4 streams without watermark when provided upstream</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0" />
-              <span>Instant TikTok to MP3 audio conversion</span>
+              <CheckCircle2 className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true" />
+              <span>Fast TikTok to MP3 audio extraction when audio tracks are present</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0" />
-              <span>Unlimited downloads with 0 subscription fees</span>
+              <CheckCircle2 className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true" />
+              <span>Free browser usage with zero subscription fees</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0" />
-              <span>Privacy protected: No data or files kept on servers</span>
+              <CheckCircle2 className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true" />
+              <span>Privacy protected: No files permanently kept on servers</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0" />
-              <span>Works directly in browser without installing apps</span>
+              <CheckCircle2 className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true" />
+              <span>Works directly in Chrome and Safari without external APK installs</span>
             </div>
             <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-4 w-4 text-rose-500 shrink-0" />
+              <CheckCircle2 className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0" aria-hidden="true" />
               <span>Supports vm.tiktok.com, vt.tiktok.com and desktop links</span>
             </div>
           </div>

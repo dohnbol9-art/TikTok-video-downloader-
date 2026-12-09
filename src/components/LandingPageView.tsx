@@ -38,6 +38,7 @@ import { useMediaQuery } from '../hooks/useMediaQuery';
 import { PWAInstallButton } from './PWAInstallButton';
 import { PWAInstallPrompt } from './PWAInstallPrompt';
 import { OfflineIndicator } from './OfflineIndicator';
+import { getDownloaderI18n } from '../seo/downloaderI18n';
 
 const DownloadHistory = React.lazy(() =>
   import('./DownloadHistory').then((m) => ({ default: m.DownloadHistory }))
@@ -94,6 +95,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
   };
 
   const ui = LANDING_UI_LABELS[page.lang] || LANDING_UI_LABELS.en;
+  const downloaderT = getDownloaderI18n(page.lang);
   const encodedUrl = encodeURIComponent(page.canonicalUrl);
   const encodedTitle = encodeURIComponent(page.title);
 
@@ -148,13 +150,13 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
               <ArrowRight className="h-3.5 w-3.5" />
             </a>
 
-            <PWAInstallButton compactMobile />
+            <PWAInstallButton compactMobile lang={page.lang} />
 
             <button
               type="button"
               onClick={() => setIsHistoryOpen(true)}
-              title="Download History"
-              aria-label="View local download history"
+              title={downloaderT.historyButtonLabel}
+              aria-label={downloaderT.historyButtonLabel}
               className="relative flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg border border-slate-200 text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:border-[#252a33] dark:text-[#b8bec9] dark:hover:bg-[#15181d] dark:hover:text-white"
             >
               <History className="h-4 w-4" />
@@ -208,15 +210,15 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
 
         {/* Live Embedded TikTok Downloader Tool (Directly Usable on Landing Page) */}
         <div className="py-2">
-          <Downloader onSuccessDownload={handleDownloadSuccess} />
+          <Downloader lang={page.lang} onSuccessDownload={handleDownloadSuccess} />
         </div>
 
         {/* Responsive Post-Downloader Banner */}
         <div className="my-5">
           {isDesktop ? (
-            <Banner728x90Ad loading="eager" mountDelayMs={0} />
+            <Banner728x90Ad loading="eager" mountDelayMs={150} />
           ) : (
-            <Banner320x50Ad loading="eager" mountDelayMs={0} />
+            <Banner320x50Ad loading="eager" mountDelayMs={150} />
           )}
         </div>
 
@@ -312,7 +314,7 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
                 key={step.title}
                 className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-[#15181d]"
               >
-                <span className="font-mono text-2xl font-extrabold text-rose-500">
+                <span className="font-mono text-2xl font-extrabold text-rose-600 dark:text-rose-400">
                   0{index + 1}
                 </span>
                 <h3 className="mt-3 text-base font-bold text-slate-900 dark:text-white">
@@ -456,13 +458,13 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
               </div>
               <div className="flex flex-wrap items-center gap-2">
                 <span className="inline-flex items-center gap-1 font-semibold text-slate-700 dark:text-slate-200">
-                  <Globe className="h-3.5 w-3.5 text-rose-500" />
+                  <Globe className="h-3.5 w-3.5 text-rose-600 dark:text-rose-400" aria-hidden="true" />
                   {ui.languagesLabel}
                 </span>
                 <a
                   href="/"
                   hrefLang="en"
-                  className="rounded-md bg-slate-100 px-2.5 py-1.5 text-slate-600 hover:text-rose-500 dark:bg-slate-800 dark:text-slate-300"
+                  className="inline-flex min-h-[36px] items-center rounded-md bg-slate-100 px-3 py-1.5 text-slate-700 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-200"
                 >
                   English
                 </a>
@@ -471,10 +473,10 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
                     key={`${l.label}-${idx}`}
                     href={l.href}
                     hrefLang={l.href.replace(/[/#]/g, '')}
-                    className={`rounded-md px-2.5 py-1.5 transition-colors ${
+                    className={`inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 transition-colors ${
                       l.href === page.slug
                         ? 'bg-rose-600 font-semibold text-white'
-                        : 'bg-slate-100 text-slate-600 hover:text-rose-500 dark:bg-slate-800 dark:text-slate-300'
+                        : 'bg-slate-100 text-slate-700 hover:text-rose-600 dark:bg-slate-800 dark:text-slate-200'
                     }`}
                   >
                     {l.label}
@@ -499,8 +501,8 @@ export const LandingPageView: React.FC<LandingPageViewProps> = ({ page }) => {
 
       {!isDesktop && <StickyBottomAd mountDelayMs={650} />}
 
-      <PWAInstallPrompt delayMs={2500} />
-      <OfflineIndicator />
+      <PWAInstallPrompt delayMs={2500} lang={page.lang} />
+      <OfflineIndicator lang={page.lang} />
 
       {isHistoryOpen && (
         <React.Suspense fallback={null}>

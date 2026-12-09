@@ -16,16 +16,16 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-200 p-4 sm:p-5 dark:border-slate-800">
           <div className="flex items-center gap-2">
-            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-white">
               {type === 'terms' ? 'Terms of Service' : 'Privacy Policy'}
-            </h3>
+            </h2>
           </div>
 
           <button
             type="button"
             onClick={onClose}
             aria-label="Close legal modal"
-            className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
+            className="flex h-10 w-10 min-h-[40px] min-w-[40px] items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800 dark:hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -47,12 +47,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 </div>
               </div>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">1. Acceptance of Terms</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">1. Acceptance of Terms</h3>
               <p>
                 By accessing or using QuickTok, you agree to be bound by these Terms of Service. If you do not agree with any part of these terms, you must not use our service.
               </p>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">2. Permitted Use & Copyright Compliance</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">2. Permitted Use & Copyright Compliance</h3>
               <p>
                 QuickTok provides technical utilities to access publicly available digital media. You agree that you will only use this service to download content that you own, have created, or for which you have received express permission or authorization from the legitimate copyright holder.
               </p>
@@ -60,34 +60,34 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
                 You must not use this tool to bypass DRM, circumvent access control mechanisms, or violate the terms and conditions of third-party platforms.
               </p>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">3. Disclaimer of Warranties</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">3. Disclaimer of Warranties</h3>
               <p>
                 The service is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of any kind, whether express or implied. QuickTok does not guarantee continuous, uninterrupted, or error-free operation.
               </p>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">4. Limitation of Liability</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">4. Limitation of Liability</h3>
               <p>
                 In no event shall QuickTok or its operators be liable for any direct, indirect, incidental, special, or consequential damages resulting from the use or inability to use this service.
               </p>
             </>
           ) : (
             <>
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">1. Information We Do Not Collect</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">1. Information We Do Not Collect</h3>
               <p>
                 QuickTok is built on strict data minimization principles. We do not require account registration, passwords, or personal identity verification to use the downloader.
               </p>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">2. Video Files & Media Retention</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">2. Video Files & Media Retention</h3>
               <p>
                 We do not permanently store or archive processed media files on our servers. Video and audio chunks are passed as direct ephemeral HTTP streams to your client browser and are immediately freed from server memory upon completion or abort.
               </p>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">3. Local Storage</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">3. Local Storage</h3>
               <p>
                 If you use the Download History feature, your history records (video title, author, URL, timestamp) are stored strictly within your browser&apos;s localStorage. This information is never transmitted to or synchronized with our backend servers.
               </p>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white">4. Server Logs & Rate Limiting</h4>
+              <h3 className="text-sm font-bold text-slate-900 dark:text-white">4. Server Logs & Rate Limiting</h3>
               <p>
                 Our backend logs anonymous network connection metrics (IP hash, request timestamps, and response codes) strictly for security monitoring, DDoS mitigation, and rate limiting. Logs are automatically rotated.
               </p>
@@ -100,7 +100,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({ type, onClose }) => {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg bg-slate-200 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
+            className="min-h-[40px] rounded-lg bg-slate-200 px-4 py-2 text-xs font-semibold text-slate-800 hover:bg-slate-300 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
           >
             I Understand
           </button>
